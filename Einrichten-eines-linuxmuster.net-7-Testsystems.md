@@ -16,9 +16,9 @@ Es stehen zur Zeit eine Firewall- und eine Server-Appliance zum Download zur Ver
 - Download: [lmn7-opnsense-20170816.ova](https://schmitt.linuxmuster.org/ova/lmn7-opnsense-20170816.ova), MD5: 7faa7696fa5920cde15a193fd128a362
 
 Nach dem Import muss ggf. die Zuordnung der Netzwerkkarten angepasst werden:
-- 1. Netzwerkkarte: NAT oder Netzwerkbrücke auf externes Interface
-- 2. Netzwerkkarte: Hostonly oder Netzwerkbrücke auf internes Interface
-- 3. Netzwerkkarte: Optional für WLAN/Gästenetz, Hostonly oder Netzwerkbrücke auf internes Interface
+- Netzwerkkarte 1: NAT oder Netzwerkbrücke auf externes Interface
+- Netzwerkkarte 2: Hostonly oder Netzwerkbrücke auf internes Interface
+- Netzwerkkarte 3: Optional für WLAN/Gästenetz, Hostonly oder Netzwerkbrücke auf internes Interface
 
 ## Server
 - Ubuntu Server 16.04.3, deutsch, ohne Tottasten
@@ -98,6 +98,7 @@ Als Voraussetzung für das Setup muss die Firewall wie oben beschrieben eingeric
       schoolname = Linuxmusterschule
 - Zusammen mit der unattended-Option kann damit ein automatisches Setup gestartet werden.
 - `linuxmuster-setup.py` ohne Option aufgerufen, fragt zunächst alle benötigten Parameter ab und richtet dann das System inklusive Firewall ein.
+- Nach dem das Setup durchgelaufen ist, muss der Server neu gestartet werden.
 - Nach dem Setup finden sich die Setupwerte unter _/var/lib/linuxmuster/setup.ini_.
 
 # Firewall - Proxy
