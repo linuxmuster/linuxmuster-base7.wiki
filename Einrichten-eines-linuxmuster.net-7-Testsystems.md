@@ -1,17 +1,15 @@
-# Einrichten eines linuxmuster.net 7 Testsystems
+# Appliances
 
-## Appliances
+# Ersteinrichtung der OPNsense Firewall
 
-## Ersteinrichtung der OPNsense Firewall
+# Ersteinrichtung des Servers
 
-## Ersteinrichtung des Servers
+# Setup
 
-## Setup
+# Testuser anlegen
 
-## Testuser anlegen
+# Domänenbeitritt
 
-## Domänenbeitritt
+# Workstationsimport
 
-## Workstationsimport
-
-## ToDo
+# ToDo
