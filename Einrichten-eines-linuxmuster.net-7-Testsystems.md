@@ -5,9 +5,9 @@ Es stehen zur Zeit eine Firewall- und eine Server-Appliance zum Download zur Ver
 ## Firewall
 - OPNsense 17.7
 - 10GB HD
-- 1. Netzwerkkarte: WAN
-- 2. Netzwerkkarte: LAN
-- 3. Netzwerkkarte: OPT1
+- Netzwerkkarte 1: WAN
+- Netzwerkkarte 2: LAN
+- Netzwerkkarte 3: OPT1
 - Root-Passwort: Muster!
 - SSH-Zugriff mit Passwort & Key ist aktiviert
 - WAN: DHCP
