@@ -82,13 +82,13 @@ ENTER ohne Eingabe übernimmt die in eckigen Klammern stehenden Defaultwerte.
 Als Voraussetzung für das Setup muss die Firewall wie oben beschrieben eingerichtet sein und alle Appliances über das interne Netz verbunden sein und Internetverbindung haben.
 
 - Das Setup wird über den Befehl `linuxmuster-setup.py` gestartet:  
-      root@server:~# linuxmuster-setup.py -h  
-      Usage: linuxmuster-setup.py [options]
-      [options] may be:
-      -c <file>, --config=<file> : path to ini file with setup values
-      -u,        --unattended    : unattended mode, do not ask questions
-      -s,        --skip-fw       : skip firewall setup per ssh
-      -h,        --help          : print this help
+      `root@server:~# linuxmuster-setup.py -h  
+      Usage: linuxmuster-setup.py [options]  
+      [options] may be:  
+      -c <file>, --config=<file> : path to ini file with setup values  
+      -u,        --unattended    : unattended mode, do not ask questions  
+      -s,        --skip-fw       : skip firewall setup per ssh  
+      -h,        --help          : print this help`  
 - Die config-Option ermöglicht eine Ini-Datei mit Setupwerten anzugeben. Beispiel:  
       [setup]
       servername = server
