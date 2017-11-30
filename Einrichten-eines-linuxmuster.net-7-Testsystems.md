@@ -121,7 +121,7 @@ Als Voraussetzung für das Setup muss die Firewall wie oben beschrieben eingeric
 ![](mailserver-setup.png)  
 Es ist also auch möglich den Mailserver auf der Server-Appliance einzurichten.
 - Nach dem das Setup durchgelaufen ist, muss der Server neu gestartet werden.
-- Nach dem Setup finden sich die Setupwerte unter _/var/lib/linuxmuster/setup.ini_.
+- Die Setupwerte werden unter _/var/lib/linuxmuster/setup.ini_ gesichert.
 
 # Firewall - Proxy
 - Nach dem Setup gestattet die Firewall nur dem Server ungehinderten Zugriff auf das Internet.
