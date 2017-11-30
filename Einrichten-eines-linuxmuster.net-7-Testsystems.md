@@ -10,7 +10,7 @@ Es stehen zur Zeit eine Firewall-, eine Server und eine Docker-Appliance zum Dow
 - Netzwerkkarte 3: OPT1, unkonfiguriert
 - Root-Passwort: Muster!
 - SSH-Zugriff mit Passwort & Key ist aktiviert
-- Download: [lmn7-opnsense-20171123.ova](https://fleischsalat.linuxmuster.org/ova/lmn7-opnsense-20171123.ova), MD5: e31ce8aebe66704c682ccfce492b6d4a
+- Download: [lmn7-opnsense-20171123.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-opnsense-20171123.ova), MD5: e31ce8aebe66704c682ccfce492b6d4a
 
 Nach dem Import muss ggf. die Zuordnung der Netzwerkkarten angepasst werden:
 - Netzwerkkarte 1: Hostonly oder Netzwerkbrücke auf internes Interface
@@ -31,7 +31,7 @@ Nach dem Import muss ggf. die Zuordnung der Netzwerkkarten angepasst werden:
 - ssh-Rootlogin aktiviert
 - lmn7-Repo eingerichtet
 - linuxmuster-base7 7.0.0-28 vorinstalliert
-- Download: [lmn7-server-20171130.ova](https://fleischsalat.linuxmuster.org/ova/lmn7-server-20171130.ova), MD5: 72bd246b05b2f30d07034a9927fa48e9
+- Download: [lmn7-server-20171130.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-server-20171130.ova), MD5: 72bd246b05b2f30d07034a9927fa48e9
 
 ## Dockerhost
 - Ubuntu Server 17.10, deutsch, ohne Tottasten
@@ -47,7 +47,7 @@ Nach dem Import muss ggf. die Zuordnung der Netzwerkkarten angepasst werden:
 - ssh-Rootlogin aktiviert
 - lmn7-Repo eingerichtet
 - docker & docker-compose installiert
-- Download: [lmn7-docker-20171130.ova](https://fleischsalat.linuxmuster.org/ova/lmn7-docker-20171130.ova), MD5: c1326760a62af339aa36627e18ede21d
+- Download: [lmn7-docker-20171130.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-docker-20171130.ova), MD5: c1326760a62af339aa36627e18ede21d
 
 Nach dem Import muss ggf. die Zuordnung der Netzwerkkarte angepasst werden:  
 - Hostonly oder Netzwerkbrücke auf internes Interface
