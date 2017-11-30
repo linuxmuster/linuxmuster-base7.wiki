@@ -1,6 +1,6 @@
 # Appliances
 
-Es stehen zur Zeit eine Firewall-, eine Server und eine Docker-Appliance zum Download zur Verfügung:
+Es stehen zur Zeit eine Firewall-, eine Server und eine Docker-Appliance zum Download zur Verfügung. Der Dockerhost ist optional und dient zur Einrichtung eines Mailservers beim Setup.
 
 ## Firewall
 - OPNsense 17.7
@@ -72,7 +72,7 @@ Nach dem Import muss ggf. die Zuordnung der Netzwerkkarte angepasst werden:
 - Danach kann mit dem Skript `linuxmuster-prepare.py` die Appliance personalisiert werden (Netzwerkeinstellungen, root-Passwort, SSH-Keys).
 - Das Skript wird mit dem Parameter _-p_ aufgerufen, um das Appliance-Profil (_server_, _opsi_ oder _docker_) vorzugeben, also zum Beispiel `linuxmuster-prepare -p server`.
 - Danach fragt das Skript alle relevanten Daten ab:  
-![](linuxmuster-prepare.png)
+![](linuxmuster-prepare.png)  
 ENTER ohne Eingabe übernimmt die in eckigen Klammern stehenden Defaultwerte.
 - Ist das Skript durchgelaufen, muss die Appliance neu gestartet werden.
 - Anschließend sollte die Appliance aktualisiert werden:  
@@ -97,6 +97,7 @@ Als Voraussetzung für das Setup muss die Firewall wie oben beschrieben eingeric
       network = 10.0.0.0
       opsiip = 10.0.0.2
       dockerip = 10.0.0.3
+      mailip = 10.0.0.3
       firewallip = 10.0.0.254
       netmask = 255.255.0.0
       broadcast = 10.0.255.255
@@ -114,6 +115,10 @@ Als Voraussetzung für das Setup muss die Firewall wie oben beschrieben eingeric
 
 - Zusammen mit der unattended-Option kann damit ein automatisches Setup gestartet werden.
 - `linuxmuster-setup.py` ohne Option aufgerufen, fragt zunächst alle benötigten Parameter ab und richtet dann das System inklusive Firewall ein.
+- Um den Dockerhost zu konfigurieren, gibt man einfach an der entsprechende Stelle im Setup die zuvor vergebene IP-Adresse der Docker-Appliance ein:  
+![](dockerhost-setup.png)
+- Der Docker-Mailserver wird eingerichtet, wenn man beim Setup die Appliance auswählt, auf der er gehostet werden soll:  
+![](mailserver-setup.png)
 - Nach dem das Setup durchgelaufen ist, muss der Server neu gestartet werden.
 - Nach dem Setup finden sich die Setupwerte unter _/var/lib/linuxmuster/setup.ini_.
 
