@@ -119,7 +119,7 @@ Als Voraussetzung für das Setup muss die Firewall wie oben beschrieben eingeric
 ![](dockerhost-setup.png)
 - Der Docker-Mailserver wird eingerichtet, wenn man beim Setup die Appliance auswählt, auf der er gehostet werden soll:  
 ![](mailserver-setup.png)  
-Es ist also auch möglich den Mailserver auf dem Server einzurichten.
+Es ist also auch möglich den Mailserver auf der Server-Appliance einzurichten.
 - Nach dem das Setup durchgelaufen ist, muss der Server neu gestartet werden.
 - Nach dem Setup finden sich die Setupwerte unter _/var/lib/linuxmuster/setup.ini_.
 
