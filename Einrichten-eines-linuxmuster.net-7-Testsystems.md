@@ -1,40 +1,53 @@
 # Appliances
 
-Es stehen zur Zeit eine Firewall- und eine Server-Appliance zum Download zur Verfügung:
+Es stehen zur Zeit eine Firewall-, eine Server und eine Docker-Appliance zum Download zur Verfügung:
 
 ## Firewall
 - OPNsense 17.7
 - 10GB HD
-- Netzwerkkarte 1: WAN
-- Netzwerkkarte 2: LAN
-- Netzwerkkarte 3: OPT1
+- Netzwerkkarte 1: LAN, 10.0.0.254/16
+- Netzwerkkarte 2: WAN, DHCP
+- Netzwerkkarte 3: OPT1, unkonfiguriert
 - Root-Passwort: Muster!
 - SSH-Zugriff mit Passwort & Key ist aktiviert
-- WAN: DHCP
-- LAN: 10.0.0.254/16
-- OPT1: unkonfiguriert
-- Download: [lmn7-opnsense-20170816.ova](https://schmitt.linuxmuster.org/ova/lmn7-opnsense-20170816.ova), MD5: 7faa7696fa5920cde15a193fd128a362
+- Download: [lmn7-opnsense-20171123.ova](https://fleischsalat.linuxmuster.org/ova/lmn7-opnsense-20171123.ova), MD5: e31ce8aebe66704c682ccfce492b6d4a
 
 Nach dem Import muss ggf. die Zuordnung der Netzwerkkarten angepasst werden:
-- Netzwerkkarte 1: NAT oder Netzwerkbrücke auf externes Interface
-- Netzwerkkarte 2: Hostonly oder Netzwerkbrücke auf internes Interface
+- Netzwerkkarte 1: Hostonly oder Netzwerkbrücke auf internes Interface
+- Netzwerkkarte 2: NAT oder Netzwerkbrücke auf externes Interface
 - Netzwerkkarte 3: Optional für WLAN/Gästenetz, Hostonly oder Netzwerkbrücke auf internes Interface
 
 ## Server
-- Ubuntu Server 16.04.3, deutsch, ohne Tottasten
-- Platte: 200G, root: 196G, swap: 4G
+- Ubuntu Server 17.10, deutsch, ohne Tottasten
+- Platte: 200G, 1 Partition, Swapfile 2G
 - User: linuxmuster, Passwort: Muster!
-- Sicherheitsaktualisierungen automatisch
 - SSH-Server installiert
 - bash-completion aktiviert
-- lxd & dnsmasq-base deinstalliert
-- Ein Netzwerk-Interface: IP 10.0.0.1/16, GW/DNS 10.0.0.254
+- Netzwerk: IP 10.0.0.1/16, GW/DNS 10.0.0.254
+- Hostname: server.linuxmuster.lan
 - language-pack-de & -en installiert
+- Zeit: UTC, Zone Europe/Berlin
 - root-Passwort gesetzt: Muster!
 - ssh-Rootlogin aktiviert
 - lmn7-Repo eingerichtet
-- linuxmuster-base7 installiert
-- Download: [lmn7-server-20170816.ova](https://schmitt.linuxmuster.org/ova/lmn7-server-20170816.ova), MD5: 41fa83040b36674d61414c91c7199fa6
+- linuxmuster-base7 7.0.0-28 vorinstalliert
+- Download: [lmn7-server-20171130.ova](https://fleischsalat.linuxmuster.org/ova/lmn7-server-20171130.ova), MD5: 72bd246b05b2f30d07034a9927fa48e9
+
+## Dockerhost
+- Ubuntu Server 17.10, deutsch, ohne Tottasten
+- Platte: 200G, 1 Partition, Swapfile 2G
+- User: linuxmuster, Passwort: Muster!
+- SSH-Server installiert
+- bash-completion aktiviert
+- Netzwerk: IP 10.0.0.3/16, GW/DNS 10.0.0.254
+- Hostname: docker.linuxmuster.lan
+- language-pack-de & -en installiert
+- Zeit: UTC, Zone Europe/Berlin
+- root-Passwort gesetzt: Muster!
+- ssh-Rootlogin aktiviert
+- lmn7-Repo eingerichtet
+- docker & docker-compose installiert
+- Download: [lmn7-docker-20171130.ova](https://fleischsalat.linuxmuster.org/ova/lmn7-docker-20171130.ova), MD5: c1326760a62af339aa36627e18ede21d
 
 Nach dem Import muss ggf. die Zuordnung der Netzwerkkarte angepasst werden:  
 - Hostonly oder Netzwerkbrücke auf internes Interface
@@ -44,9 +57,9 @@ Nach dem Import muss ggf. die Zuordnung der Netzwerkkarte angepasst werden:
 - Nach dem ersten Start als _root_ einloggen mit Passwort _Muster!_.
 - Das OPNsense Konsolenmenü erscheint:
 ![](opnsense-menue.png)
-- Die Netzwerk-Interfaces müssen neu zugeordnet werden (Menüpunkt 1). Unter KVM heißen die Netzerkinterfaces _vtnet0_, _vtnet1_ usw., sonst _em0_, _em1_ usw.:
-  - em0/vtnet0 -> WAN
-  - em1/vtnet1 -> LAN
+- Die Netzwerk-Interfaces müssen neu zugeordnet werden (Menüpunkt 1). Unter KVM/VirtualBox heißen die Netzerkinterfaces _vtnet0_, _vtnet1_ usw., sonst _em0_, _em1_ usw.:
+  - em1/vtnet0 -> LAN
+  - em0/vtnet1 -> WAN
   - em2/vtnet2 -> OPT1
 - Die vorgegebene Netzwerkonfiguration kann über Menüpunkt 2 geändert werden. Im Beispiel wird das LAN-Interface auf 10.16.1.254/12 geändert.
 ![](opnsense-lan-interface.png)
@@ -54,8 +67,14 @@ Nach dem Import muss ggf. die Zuordnung der Netzwerkkarte angepasst werden:
 - Schließlich noch unter Menüpunkt 3 das Root-Passwort ändern.
 - Firewall neu starten.
 
-# Ersteinrichtung des Servers
+# Ersteinrichtung von Server/Docker
 - Nach dem ersten Start als _root_ einloggen mit Passwort _Muster!_.
+- Danach kann mit dem Skript `linuxmuster-prepare.py` die Appliance personalisiert werden (Netzwerkeinstellungen, root-Passwort, SSH-Keys).
+- Das Skript wird mit dem Parameter _-p_ aufgerufen, um das Appliance-Profil (_server_, _opsi_ oder _docker_) anzugeben, also zum Beispiel `linuxmuster-prepare -p server`.
+- Danach fragt das Skript alle relevanten Daten ab:
+ ![](linuxmuster-prepare.png)
+
+
 - Root-Passwort kann mit Befehl `passwd` geändert werden.
 - Falls die vorgegebene Netzwerkkonfiguration nicht passt, muss diese zunächst neu eingerichtet werden. Das wird mit dem Befehl  
   `# linuxmuster-setup.py -n`  
@@ -137,8 +156,21 @@ LDAP/AD können mit der Benutzer-DN
 abgefragt werden. Das Passwort ist unter _/etc/linuxmuster/.secret/global-binduser_ abgelegt.
 
 # ToDo
-- Schulkonsole
+- externer Domainname
+- Setup:
+  - Standardrange: 10.0.255.1 - 254
+  - Standardrange: kein Setupeintrag, keine freie Range
+  - Gatewayabfrage sinnlos
+  - Abfrage smtp authentifizierung /Username/Passwort
 - Maildienst
+  - Hostname docker
+  - Anmeldung ohne Domänenname (frayka statt frayka@linuxmuster.lan)
+  - userfilter für Mailbenutzung (memberof=mail/internet)
+  - spätere Änderung der Maildomäne über Tool (postconf -e oder main.cf)
+- LINBO:
+  - Kai schickt VirtualBox Icon f. Gui.
 - Opsiserver
+  - rechnergruppen aus devices.csv, räume, linbogruppen
+  - wiederherstellen der Softwarekonfiguration nach Sync
 - Anbindung Linux-Client
 - ...
