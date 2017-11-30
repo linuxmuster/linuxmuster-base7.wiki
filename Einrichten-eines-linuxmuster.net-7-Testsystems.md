@@ -70,29 +70,22 @@ Nach dem Import muss ggf. die Zuordnung der Netzwerkkarte angepasst werden:
 # Ersteinrichtung von Server/Docker
 - Nach dem ersten Start als _root_ einloggen mit Passwort _Muster!_.
 - Danach kann mit dem Skript `linuxmuster-prepare.py` die Appliance personalisiert werden (Netzwerkeinstellungen, root-Passwort, SSH-Keys).
-- Das Skript wird mit dem Parameter _-p_ aufgerufen, um das Appliance-Profil (_server_, _opsi_ oder _docker_) anzugeben, also zum Beispiel `linuxmuster-prepare -p server`.
-- Danach fragt das Skript alle relevanten Daten ab:
- ![](linuxmuster-prepare.png)
-
-
-- Root-Passwort kann mit Befehl `passwd` geändert werden.
-- Falls die vorgegebene Netzwerkkonfiguration nicht passt, muss diese zunächst neu eingerichtet werden. Das wird mit dem Befehl  
-  `# linuxmuster-setup.py -n`  
-  erledigt. Dabei muss die Netzwerk-Adresse des Servers in der Form _IP/Netzmaske_ oder _IP/Bitmaske_ eingegeben werden:  
-  `10.16.1.1/255.240.0.0` bzw. `10.16.1.1/12`
-- Die beiden nächsten Eingaben betreffen Gateway und DNS-Server. Falls die Firewall im vorigen Schritt eingerichtet wurde, kann hier deren IP-Adresse eingegeben werden.
-- Danach den Server neu starten und anschließend aktualisieren:  
+- Das Skript wird mit dem Parameter _-p_ aufgerufen, um das Appliance-Profil (_server_, _opsi_ oder _docker_) vorzugeben, also zum Beispiel `linuxmuster-prepare -p server`.
+- Danach fragt das Skript alle relevanten Daten ab:  
+![](linuxmuster-prepare.png)
+ENTER ohne Eingabe übernimmt die in eckigen Klammern stehenden Defaultwerte.
+- Ist das Skript durchgelaufen, muss die Appliance neu gestartet werden.
+- Anschließend sollte die Appliance aktualisiert werden:  
   `# apt update && apt -y dist-upgrade`
 
 # linuxmuster.net-Setup
-Als Voraussetzung für das Setup muss die Firewall wie oben beschrieben eingerichtet sein und Netzwerkverbindung zum Server haben.
+Als Voraussetzung für das Setup muss die Firewall wie oben beschrieben eingerichtet sein und alle Appliances über das interne Netz verbunden sein und Internetverbindung haben.
 
 - Das Setup wird über den Befehl `linuxmuster-setup.py` gestartet:  
       root@server:~# linuxmuster-setup.py -h  
       Usage: linuxmuster-setup.py [options]
       [options] may be:
       -c <file>, --config=<file> : path to ini file with setup values
-      -n,        --netonly       : network only setup (not with -u)
       -u,        --unattended    : unattended mode, do not ask questions
       -s,        --skip-fw       : skip firewall setup per ssh
       -h,        --help          : print this help
@@ -100,21 +93,25 @@ Als Voraussetzung für das Setup muss die Firewall wie oben beschrieben eingeric
       [setup]
       servername = server
       domainname = linuxmuster.lan
-      basedn =
       serverip = 10.0.0.1
       network = 10.0.0.0
       opsiip = 10.0.0.2
+      dockerip = 10.0.0.3
       firewallip = 10.0.0.254
-      gatewayip = 10.0.0.254
       netmask = 255.255.0.0
       broadcast = 10.0.255.255
       dhcprange = 10.0.0.100 10.0.0.200
       smtprelay =
+      smtpuser =
+      smtppw =
       iface = ens33
       adminpw = Muster!
       firewallpw = Muster!
+      opsipw = Muster!
+      dockerpw = Muster!
       sambadomain = LINUXMUSTER
       schoolname = Linuxmusterschule
+
 - Zusammen mit der unattended-Option kann damit ein automatisches Setup gestartet werden.
 - `linuxmuster-setup.py` ohne Option aufgerufen, fragt zunächst alle benötigten Parameter ab und richtet dann das System inklusive Firewall ein.
 - Nach dem das Setup durchgelaufen ist, muss der Server neu gestartet werden.
@@ -155,6 +152,10 @@ LDAP/AD können mit der Benutzer-DN
 `CN=global-binduser,OU=Management,OU=GLOBAL,DC=linuxmuster,DC=lan`
 abgefragt werden. Das Passwort ist unter _/etc/linuxmuster/.secret/global-binduser_ abgelegt.
 
+# Known Issues
+- Eine vom Standard (10.0.0.0/16) abweichende Netzwerkkonfiguration führt im Moment noch zu einem fehlerhaften Setup.
+- Opsi-Appliance kann noch nicht eingerichtet werden.
+
 # ToDo
 - externer Domainname
 - Setup:
@@ -163,13 +164,13 @@ abgefragt werden. Das Passwort ist unter _/etc/linuxmuster/.secret/global-bindus
   - Gatewayabfrage sinnlos
   - Abfrage smtp authentifizierung /Username/Passwort
 - Maildienst
-  - Hostname docker
   - Anmeldung ohne Domänenname (frayka statt frayka@linuxmuster.lan)
   - userfilter für Mailbenutzung (memberof=mail/internet)
   - spätere Änderung der Maildomäne über Tool (postconf -e oder main.cf)
 - LINBO:
-  - Kai schickt VirtualBox Icon f. Gui.
+  - VirtualBox Icon f. Gui.
 - Opsiserver
+  - Appliance bereitstellen
   - rechnergruppen aus devices.csv, räume, linbogruppen
   - wiederherstellen der Softwarekonfiguration nach Sync
 - Anbindung Linux-Client
