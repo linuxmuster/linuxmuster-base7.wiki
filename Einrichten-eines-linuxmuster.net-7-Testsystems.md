@@ -58,8 +58,8 @@ Nach dem Import muss ggf. die Zuordnung der Netzwerkkarte angepasst werden:
 - Das OPNsense Konsolenmenü erscheint:
 ![](opnsense-menue.png)
 - Die Netzwerk-Interfaces müssen neu zugeordnet werden (Menüpunkt 1). Unter KVM/VirtualBox heißen die Netzerkinterfaces _vtnet0_, _vtnet1_ usw., sonst _em0_, _em1_ usw.:
-  - em1/vtnet0 -> LAN
-  - em0/vtnet1 -> WAN
+  - em0/vtnet0 -> LAN
+  - em1/vtnet1 -> WAN
   - em2/vtnet2 -> OPT1
 - Die vorgegebene Netzwerkonfiguration kann über Menüpunkt 2 geändert werden. Im Beispiel wird das LAN-Interface auf 10.16.1.254/12 geändert.
 ![](opnsense-lan-interface.png)
