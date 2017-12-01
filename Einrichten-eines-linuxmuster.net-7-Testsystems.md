@@ -158,10 +158,6 @@ LDAP/AD können mit der Benutzer-DN
 `CN=global-binduser,OU=Management,OU=GLOBAL,DC=linuxmuster,DC=lan`
 abgefragt werden. Das Passwort ist unter _/etc/linuxmuster/.secret/global-binduser_ abgelegt.
 
-# Known Issues
-- Eine vom Standard (10.0.0.0/16) abweichende Netzwerkkonfiguration führt im Moment noch zu einem fehlerhaften Setup.
-- Opsi-Appliance kann noch nicht eingerichtet werden.
-
 # ToDo
 - externer Domainname
 - Setup:
