@@ -21,12 +21,14 @@ Nach dem Import muss ggf. die Zuordnung der Netzwerkkarten angepasst werden:
 - Ubuntu Server 17.10, deutsch, ohne Tottasten
 - HD1: 25G, 1 Partition, Swapfile 2G
 - HD2: 100G, LVM  
+
 LV Name | LV Pfad | Mountpoint | Größe  
 --------|---------|------------|------  
 var | /dev/vg_srv/var | /var | 10G  
 linbo | /dev/vg_srv/linbo | /srv/linbo | 40G  
 global | /dev/vg_srv/global | /srv/samba/global | 10G  
 default-school | /dev/vg_srv/default-school | /srv/samba/default-school | 40G  
+
 - User: linuxmuster, Passwort: Muster!
 - SSH-Server installiert
 - bash-completion aktiviert
