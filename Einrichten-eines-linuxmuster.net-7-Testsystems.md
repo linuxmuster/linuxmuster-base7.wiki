@@ -19,7 +19,14 @@ Nach dem Import muss ggf. die Zuordnung der Netzwerkkarten angepasst werden:
 
 ## Server
 - Ubuntu Server 17.10, deutsch, ohne Tottasten
-- Platte: 200G, 1 Partition, Swapfile 2G
+- HD1: 25G, 1 Partition, Swapfile 2G
+- HD2: 100G, LVM  
+LV Name | LV Pfad | Mountpoint | Größe  
+--------|---------|------------|------  
+var | /dev/vg_srv/var | /var | 10G  
+linbo | /dev/vg_srv/linbo | /srv/linbo | 40G  
+global | /dev/vg_srv/global | /srv/samba/global | 10G  
+default-school | /dev/vg_srv/default-school | /srv/samba/default-school | 40G  
 - User: linuxmuster, Passwort: Muster!
 - SSH-Server installiert
 - bash-completion aktiviert
@@ -30,7 +37,7 @@ Nach dem Import muss ggf. die Zuordnung der Netzwerkkarten angepasst werden:
 - root-Passwort gesetzt: Muster!
 - ssh-Rootlogin aktiviert
 - lmn7-Repo eingerichtet
-- linuxmuster-base7 7.0.0-28 vorinstalliert
+- linuxmuster-base7 mit Abhängigkeiten vorinstalliert
 - Download: [lmn7-server-20171130.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-server-20171130.ova), 2.2G, MD5: 72bd246b05b2f30d07034a9927fa48e9
 
 ## Dockerhost
@@ -67,15 +74,25 @@ Nach dem Import muss ggf. die Zuordnung der Netzwerkkarte angepasst werden:
 - Schließlich noch unter Menüpunkt 3 das Root-Passwort ändern.
 - Firewall neu starten.
 
-# Ersteinrichtung von Server/Docker
+# Vorbereitung von Server/Docker-Appliances
 - Nach dem ersten Start als _root_ einloggen mit Passwort _Muster!_.
-- Danach kann mit dem Skript `linuxmuster-prepare.py` die Appliance personalisiert werden (Netzwerkeinstellungen, root-Passwort, SSH-Keys).
-- Das Skript wird mit dem Parameter _-p_ aufgerufen, um das Appliance-Profil (_server_, _opsi_ oder _docker_) vorzugeben, also zum Beispiel `linuxmuster-prepare -p server`.
-- Danach fragt das Skript alle relevanten Daten ab:  
-![](linuxmuster-prepare.png)  
-ENTER ohne Eingabe übernimmt die in eckigen Klammern stehenden Defaultwerte.
-- Ist das Skript durchgelaufen, muss die Appliance neu gestartet werden.
-- Anschließend sollte die Appliance aktualisiert werden:  
+- Danach **muss** mit dem Skript `linuxmuster-prepare.py` die Appliance personalisiert werden.
+- Falls die Default-Einstellungen (s.o.) übernommen werden sollen, reicht es das Skript so aufzurufen:  
+  `linuxmuster-prepare.py -s -u`
+  Das Skript bereitet so die Appliance auf das Setup vor. Es werden im Unattended-Modus (keine Nachfragen) neue SSH-Hostkeys erzeugt.
+- Eine eigene IP-/Netzwerkonfiguration übergibt man mit dem Parameter `-n`:  
+  `linuxmuster-prepare.py -s -u -n 10.16.1.1/12` oder  
+  `linuxmuster-prepare.py -s -u -n 10.16.1.1/255.240.0.0`
+- Einen eigenen Domänennamen übergibt man mit `-d`:  
+  `linuxmuster-prepare.py -s -u -d meineschule.de`
+- Für einen vom Standard abweichenden Hostnamen sorgt man mit Parameter `-t`:
+  `linuxmuster-prepare.py -s -u -t majestix`
+- Das alles geht natürlich in einem Aufwasch:
+  `linuxmuster-prepare.py -s -u -t majestix -d meineschule.de -n 10.16.1.1/12`
+- Einen Überblick über alle Optionen erhält man mit dem Parameter `-h`.
+- Wichtig: Das Default-Rootpasswort _Muster!_ darf nicht geändert werden, da die Setuproutine dieses voraussetzt.
+- Wurden Standardeinstellungen geändert, muss die Appliance neu gestartet werden.
+- Im letzten Vorbereitungsschritt muss die Appliance noch aktualisiert werden:  
   `# apt update && apt -y dist-upgrade`
 
 # linuxmuster.net-Setup
@@ -159,6 +176,16 @@ LDAP/AD können mit der Benutzer-DN
 abgefragt werden. Das Passwort ist unter _/etc/linuxmuster/.secret/global-binduser_ abgelegt.
 
 # ToDo
+- Docker:
+  - Reverse Proxy standardmäßig dabei.
+- Setup:
+  - modularisiert (Hauptsetup mit Firewall & Server, einzelne für opsi & docker)
+  - Netzwerkteil wird nach linuxmuster-prepare ausgelagert
+  - Einrichtung der Maschinen mit root-Passwort Muster!
+  - Eingabe nur eines Admin-Passworts, das ausgerollt wird.
+- Beispielnutzer-Skript:
+  - Rückmeldecode sophomorix überprüfen
+- bash ini datei parser
 - externer Domainname
 - Setup:
   - Standardrange: 10.0.255.1 - 254
@@ -175,5 +202,6 @@ abgefragt werden. Das Passwort ist unter _/etc/linuxmuster/.secret/global-bindus
   - Appliance bereitstellen
   - rechnergruppen aus devices.csv, räume, linbogruppen
   - wiederherstellen der Softwarekonfiguration nach Sync
+- Moodle: Anpassung enroll-Plugin f. AD
 - Anbindung Linux-Client
 - ...
