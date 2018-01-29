@@ -2,6 +2,8 @@
 
 Es stehen zur Zeit eine Firewall-, eine Server und eine Docker-Appliance zum Download zur Verfügung. Der Dockerhost ist optional und dient zur Einrichtung eines Mailservers beim Setup.
 
+Wer wissen will, wie die hier zum Download angebotenen Appliances vorbereitet wurden, kann [hier](https://github.com/linuxmuster/linuxmuster-prepare/blob/master/README.md) nachschauen.
+
 ## Firewall
 - OPNsense 17.7
 - 10GB HD
@@ -40,7 +42,7 @@ default-school | /dev/vg_srv/default-school | /srv/samba/default-school | 40G
 - ssh-Rootlogin aktiviert
 - lmn7-Repo eingerichtet
 - linuxmuster-base7 mit Abhängigkeiten vorinstalliert
-- Download: [lmn7-server-20171130.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-server-20171130.ova), 2.2G, MD5: 72bd246b05b2f30d07034a9927fa48e9
+- Download: [lmn7-server-20180129.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-server-20180129.ova), 1.9G, MD5: d306cf3cff21dd76c91ab53305a6a961
 
 ## Dockerhost
 - Ubuntu Server 17.10, deutsch, ohne Tottasten
@@ -56,7 +58,7 @@ default-school | /dev/vg_srv/default-school | /srv/samba/default-school | 40G
 - ssh-Rootlogin aktiviert
 - lmn7-Repo eingerichtet
 - docker & docker-compose installiert
-- Download: [lmn7-docker-20171130.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-docker-20171130.ova), 1.6G, MD5: c1326760a62af339aa36627e18ede21d
+- Download: [lmn7-docker-20180129.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-docker-20180129.ova), 1.3G, MD5: dec383f13584cf454f1d4bc680140ae4
 
 Nach dem Import muss ggf. die Zuordnung der Netzwerkkarte angepasst werden:  
 - Hostonly oder Netzwerkbrücke auf internes Interface
@@ -73,27 +75,25 @@ Nach dem Import muss ggf. die Zuordnung der Netzwerkkarte angepasst werden:
 - Die vorgegebene Netzwerkonfiguration kann über Menüpunkt 2 geändert werden. Im Beispiel wird das LAN-Interface auf 10.16.1.254/12 geändert.
 ![](opnsense-lan-interface.png)
   Der DHCP-Dienst auf dem LAN-Interface sollte auf jeden Fall ausgeschaltet bleiben.
-- Schließlich noch unter Menüpunkt 3 das Root-Passwort ändern.
-- Firewall neu starten.
+- Falls der Domänenname geändert werden soll, kann das Später über die [OPNsense-GUI](https://docs.opnsense.org/manual/gui.html#) erledigt werden.
+- Abschließend muss die Firewall neu gestartet werden.
 
-# Vorbereitung von Server/Docker-Appliances
+# Ersteinrichtung von Server/Docker-Appliances
 - Nach dem ersten Start als _root_ einloggen mit Passwort _Muster!_.
-- Danach **muss** mit dem Skript `linuxmuster-prepare.py` die Appliance personalisiert werden.
-- Falls die Default-Einstellungen (s.o.) übernommen werden sollen, reicht es das Skript so aufzurufen:  
-  `linuxmuster-prepare.py -s -u`
-  Das Skript bereitet so die Appliance auf das Setup vor. Es werden im Unattended-Modus (keine Nachfragen) neue SSH-Hostkeys erzeugt.
-- Eine eigene IP-/Netzwerkonfiguration übergibt man mit dem Parameter `-n`:  
-  `linuxmuster-prepare.py -s -u -n 10.16.1.1/12` oder  
-  `linuxmuster-prepare.py -s -u -n 10.16.1.1/255.240.0.0`
-- Einen eigenen Domänennamen übergibt man mit `-d`:  
-  `linuxmuster-prepare.py -s -u -d meineschule.de`
-- Für einen vom Standard abweichenden Hostnamen sorgt man mit Parameter `-t`:
-  `linuxmuster-prepare.py -s -u -t majestix`
-- Das alles geht natürlich in einem Aufwasch:
-  `linuxmuster-prepare.py -s -u -t majestix -d meineschule.de -n 10.16.1.1/12`
-- Einen Überblick über alle Optionen erhält man mit dem Parameter `-h`.
-- Wichtig: Das Default-Rootpasswort _Muster!_ darf nicht geändert werden, da die Setuproutine dieses voraussetzt.
-- Wurden Standardeinstellungen geändert, muss die Appliance neu gestartet werden.
+- Falls die Appliance mit den Standardeinstellungen betrieben wird, kann gleich mit der Aktualisierung weitergemacht werden.
+- Im anderen Fall kann man mit dem Skript _linuxmuster-prepare.py_ Anpassungen vornehmen:
+  - Eine eigene IP-/Netzwerkonfiguration übergibt man mit dem Parameter `-n`:  
+    `linuxmuster-prepare.py -s -u -n 10.16.1.1/12` oder  
+    `linuxmuster-prepare.py -s -u -n 10.16.1.3/255.240.0.0`
+  - Einen eigenen Domänennamen übergibt man mit `-d`:  
+    `linuxmuster-prepare.py -s -u -d meineschule.de`
+  - Für einen vom Standard abweichenden Hostnamen sorgt man mit Parameter `-t`:
+    `linuxmuster-prepare.py -s -u -t majestix`
+  - Das alles geht natürlich in einem Aufwasch:
+    `linuxmuster-prepare.py -s -u -t majestix -d meineschule.de -n 10.16.1.1/12`
+  - Einen Überblick über alle Optionen erhält man mit dem Parameter `-h`.
+  - Wichtig: Das Default-Rootpasswort _Muster!_ darf nicht geändert werden, da die Setuproutine dieses voraussetzt.
+  - Wurden Standardeinstellungen geändert, muss die Appliance neu gestartet werden.
 - Im letzten Vorbereitungsschritt muss die Appliance noch aktualisiert werden:  
   `# apt update && apt -y dist-upgrade`
 
@@ -125,10 +125,7 @@ Als Voraussetzung für das Setup muss die Firewall wie oben beschrieben eingeric
       `smtpuser =`  
       `smtppw =`  
       `iface = ens33`  
-      `adminpw = Muster!`  
-      `firewallpw = Muster!`  
-      `opsipw = Muster!`  
-      `dockerpw = Muster!`  
+      `adminpw = @pAssword!`  
       `sambadomain = LINUXMUSTER`  
       `schoolname = Linuxmusterschule`  
 
@@ -136,11 +133,12 @@ Als Voraussetzung für das Setup muss die Firewall wie oben beschrieben eingeric
 - `linuxmuster-setup.py` ohne Option aufgerufen, fragt zunächst alle benötigten Parameter ab und richtet dann das System inklusive Firewall ein.
 - Um den Dockerhost zu konfigurieren, gibt man einfach an der entsprechende Stelle im Setup die zuvor vergebene IP-Adresse der Docker-Appliance ein:  
 ![](dockerhost-setup.png)
-- Der Docker-Mailserver wird eingerichtet, wenn man beim Setup die Appliance auswählt, auf der er gehostet werden soll:  
+- Der Docker-Mailserver wird eingerichtet, wenn man beim Setup die IP der Appliance auswählt, auf der er gehostet werden soll:  
 ![](mailserver-setup.png)  
 Es ist also auch möglich den Mailserver auf der Server-Appliance einzurichten.
 - Nach dem das Setup durchgelaufen ist, muss der Server neu gestartet werden.
 - Die Setupwerte werden unter _/var/lib/linuxmuster/setup.ini_ gesichert.
+- **Wichtig**: Das Administrator-Passwort, das beim Setup eingegeben werden muss, wird auf allen Appliances als Rootpasswort und außerdem für den Benutzer _global-admin_  gesetzt.
 
 # Firewall - Proxy
 - Nach dem Setup gestattet die Firewall nur dem Server ungehinderten Zugriff auf das Internet.
@@ -182,9 +180,6 @@ abgefragt werden. Das Passwort ist unter _/etc/linuxmuster/.secret/global-bindus
   - Reverse Proxy standardmäßig dabei.
 - Setup:
   - modularisiert (Hauptsetup mit Firewall & Server, einzelne für opsi & docker)
-  - Netzwerkteil wird nach linuxmuster-prepare ausgelagert
-  - Einrichtung der Maschinen mit root-Passwort Muster!
-  - Eingabe nur eines Admin-Passworts, das ausgerollt wird.
 - Beispielnutzer-Skript:
   - Rückmeldecode sophomorix überprüfen
 - bash ini datei parser
