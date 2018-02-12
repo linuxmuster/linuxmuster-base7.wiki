@@ -42,7 +42,7 @@ default-school | /dev/vg_srv/default-school | /srv/samba/default-school | 40G
 - ssh-Rootlogin aktiviert
 - lmn7-Repo eingerichtet
 - linuxmuster-base7 mit Abhängigkeiten vorinstalliert
-- Download: [lmn7-server-20180129.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-server-20180129.ova), 1.9G, MD5: d306cf3cff21dd76c91ab53305a6a961
+- Download: [lmn7-server-20180212.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-server-20180212.ova), 2.1G, MD5: a1ef36fb1430c2d1ed07caef2b4bdea5
 
 ## Dockerhost
 - Ubuntu Server 17.10, deutsch, ohne Tottasten
@@ -58,7 +58,7 @@ default-school | /dev/vg_srv/default-school | /srv/samba/default-school | 40G
 - ssh-Rootlogin aktiviert
 - lmn7-Repo eingerichtet
 - docker & docker-compose installiert
-- Download: [lmn7-docker-20180129.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-docker-20180129.ova), 1.3G, MD5: dec383f13584cf454f1d4bc680140ae4
+- Download: [lmn7-docker-20180212.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-docker-20180212.ova), 1.3G, MD5: 0fe0287aae2cde88716ef6193497e648
 
 Nach dem Import muss ggf. die Zuordnung der Netzwerkkarte angepasst werden:  
 - Hostonly oder Netzwerkbrücke auf internes Interface
