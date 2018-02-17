@@ -58,7 +58,7 @@ default-school | /dev/vg_srv/default-school | /srv/samba/default-school | 40G
 - ssh-Rootlogin aktiviert
 - lmn7-Repo eingerichtet
 - linuxmuster-opsi 1.1.0-0 mit Abhängigkeiten vorinstalliert
-- Download: [lmn7-opsi-20180217.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-opsi-20180217.ova), 1.3G, MD5: 7ec939a398ac1f79560cc523e17aa5b4
+- Download: [lmn7-opsi-20180217.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-opsi-20180217.ova), 1.6G, MD5: 7ec939a398ac1f79560cc523e17aa5b4
 
 ## Dockerhost
 - Ubuntu Server 17.10, deutsch, ohne Tottasten
