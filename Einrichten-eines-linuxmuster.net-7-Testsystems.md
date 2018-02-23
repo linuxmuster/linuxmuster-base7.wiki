@@ -194,6 +194,7 @@ abgefragt werden. Das Passwort ist unter _/etc/linuxmuster/.secret/global-bindus
   - Reverse Proxy standardmäßig dabei.
 - Setup:
   - modularisiert (Hauptsetup mit Firewall & Server, einzelne für opsi & docker)
+  - Appliances mit Computer-Account anlegen ("1" in Feld 10).
 - Skript, das weitere Appliances mit Ubuntu-Server nach dem Setup integriert.
 - Zweite Platte für Opsi-Appliance.
 - linuxmuster-prepare:
@@ -214,6 +215,7 @@ abgefragt werden. Das Passwort ist unter _/etc/linuxmuster/.secret/global-bindus
   - Anmeldung ohne Domänenname (frayka statt frayka@linuxmuster.lan)
   - userfilter für Mailbenutzung (memberof=mail/internet)
   - spätere Änderung der Maildomäne über Tool (postconf -e oder main.cf)
+- Klartext-Passwort des Admins muss am Ende des Setups noch entfernt werden.
 - LINBO:
   - VirtualBox Icon f. Gui.
 - Moodle: Anpassung enroll-Plugin f. AD
