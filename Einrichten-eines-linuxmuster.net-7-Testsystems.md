@@ -194,7 +194,6 @@ abgefragt werden. Das Passwort ist unter _/etc/linuxmuster/.secret/global-bindus
   - Reverse Proxy standardmäßig dabei.
 - Setup:
   - modularisiert (Hauptsetup mit Firewall & Server, einzelne für opsi & docker)
-  - Appliances mit Computer-Account anlegen ("1" in Feld 10).
 - Skript, das weitere Appliances mit Ubuntu-Server nach dem Setup integriert.
 - Zweite Platte für Opsi-Appliance.
 - linuxmuster-prepare:
