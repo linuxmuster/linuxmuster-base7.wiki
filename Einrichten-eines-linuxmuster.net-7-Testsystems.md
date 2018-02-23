@@ -29,7 +29,7 @@ LV Name | LV Pfad | Mountpoint | Größe
 var | /dev/vg_srv/var | /var | 10G  
 linbo | /dev/vg_srv/linbo | /srv/linbo | 40G  
 global | /dev/vg_srv/global | /srv/samba/global | 10G  
-default-school | /dev/vg_srv/default-school | /srv/samba/default-school | 40G  
+default-school | /dev/vg_srv/default-school | /srv/samba/schools/default-school | 40G  
 
 - User: linuxmuster, Passwort: Muster!
 - SSH-Server installiert
@@ -194,8 +194,15 @@ abgefragt werden. Das Passwort ist unter _/etc/linuxmuster/.secret/global-bindus
   - Reverse Proxy standardmäßig dabei.
 - Setup:
   - modularisiert (Hauptsetup mit Firewall & Server, einzelne für opsi & docker)
+- Skript, das weitere Appliances mit Ubuntu-Server nach dem Setup integriert.
+- Zweite Platte für Opsi-Appliance.
+- linuxmuster-prepare:
+  - alle Appliances mit 2. Platte provisionieren.
+- Domänenaufnahme der Appliances beim Setup
 - Beispielnutzer-Skript:
   - Rückmeldecode sophomorix überprüfen
+- linuxmuster-Skript um weitere Schulen anzulegen:
+  - linuxmuster-schooladd --local --name='ABC' --size='100G'
 - bash ini datei parser
 - externer Domainname
 - Setup:
