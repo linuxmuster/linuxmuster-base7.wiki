@@ -42,7 +42,7 @@ default-school | /dev/vg_srv/default-school | /srv/samba/schools/default-school 
 - ssh-Rootlogin aktiviert
 - lmn7-Repo eingerichtet
 - linuxmuster-base7 7.0.0-33 mit Abhängigkeiten vorinstalliert
-- Download: [lmn7-server-20180217.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-server-20180217.ova), 2.1G, MD5: ead8e8a48869b3ca3f6ed3166658d55d
+- Download: [lmn7-server-20180225.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-server-20180225.ova), 2.0G, MD5: 91f43fd371d572b701845809b7bb2bee
 
 ## Opsi
 - Ubuntu Server 16.04 LTS, deutsch, ohne Tottasten
@@ -194,6 +194,8 @@ abgefragt werden. Das Passwort ist unter _/etc/linuxmuster/.secret/global-bindus
   - Reverse Proxy standardmäßig dabei.
 - Setup:
   - modularisiert (Hauptsetup mit Firewall & Server, einzelne für opsi & docker)
+  - quota aktivieren, quota-Paket installieren, usrquota, grpquota aus fstab raus.
+  - fstab-Eintrag für default-school fixens
 - Skript, das weitere Appliances mit Ubuntu-Server nach dem Setup integriert.
 - Zweite Platte für Opsi-Appliance.
 - linuxmuster-prepare:
