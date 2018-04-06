@@ -5,14 +5,19 @@ Es stehen Firewall-, Server-, Opsi- und Docker-Appliances zum Download zur Verf�
 Wer wissen will, wie die hier zum Download angebotenen Appliances vorbereitet wurden, kann [hier](https://github.com/linuxmuster/linuxmuster-prepare/blob/master/README.md) nachschauen.
 
 ## Firewall
-- OPNsense 17.7
+Release 20180406
+- OPNsense 17.7.12
+- Lizenz: OPNsense BSD 2-Clause "Simplified" or "FreeBSD" license
+- Website: https://opnsense.org
 - 10GB HD
-- Netzwerkkarte 1: LAN, 10.0.0.254/16
-- Netzwerkkarte 2: WAN, DHCP
+- 1GB RAM
+- 1 Prozessor
+- Netzwerkkarte 1: LAN, 10.0.0.254/16, Host-only
+- Netzwerkkarte 2: WAN, DHCP, NAT
 - Netzwerkkarte 3: OPT1, unkonfiguriert
 - Root-Passwort: Muster!
 - SSH-Zugriff mit Passwort & Key ist aktiviert
-- Download: [lmn7-opnsense-20171123.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-opnsense-20171123.ova), 600M, MD5: e31ce8aebe66704c682ccfce492b6d4a
+- Download: [lmn7-opnsense-20180406.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-opnsense-20180406.ova), 706M, MD5: a0327b1aab126f7e2add9796c665067a
 
 Nach dem Import muss ggf. die Zuordnung der Netzwerkkarten angepasst werden:
 - Netzwerkkarte 1: Hostonly oder Netzwerkbrücke auf internes Interface
@@ -191,11 +196,10 @@ abgefragt werden. Das Passwort ist unter _/etc/linuxmuster/.secret/global-bindus
 
 # ToDo
 - Docker:
-  - Reverse Proxy standardmäßig dabei.
+  - Reverse Proxy mit FQDN - Portweiterleitung, alle Container benötigen DNS-Namen.
 - Setup:
   - modularisiert (Hauptsetup mit Firewall & Server, einzelne für opsi & docker)
   - quota aktivieren, quota-Paket installieren, usrquota, grpquota aus fstab raus.
-  - fstab-Eintrag für default-school fixens
 - Skript, das weitere Appliances mit Ubuntu-Server nach dem Setup integriert.
 - Zweite Platte für Opsi-Appliance.
 - linuxmuster-prepare:
@@ -210,8 +214,7 @@ abgefragt werden. Das Passwort ist unter _/etc/linuxmuster/.secret/global-bindus
 - Setup:
   - Standardrange: 10.0.255.1 - 254
   - Standardrange: kein Setupeintrag, keine freie Range
-  - Gatewayabfrage sinnlos
-  - Abfrage smtp authentifizierung /Username/Passwort
+  - Abfrage smtp authentifizierung /Username/Passwort muss noch getestet werden
 - Maildienst
   - Anmeldung ohne Domänenname (frayka statt frayka@linuxmuster.lan)
   - userfilter für Mailbenutzung (memberof=mail/internet)
