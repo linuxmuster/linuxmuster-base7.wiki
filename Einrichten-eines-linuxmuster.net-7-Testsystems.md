@@ -25,48 +25,63 @@ Nach dem Import muss ggf. die Zuordnung der Netzwerkkarten angepasst werden:
 - Netzwerkkarte 3: Optional für WLAN/Gästenetz, Hostonly oder Netzwerkbrücke auf internes Interface
 
 ## Server
-- Ubuntu Server 17.10, deutsch, ohne Tottasten
+Release 20180406
+- Ubuntu Server 18.04, deutsch, ohne Tottasten
+- Lizenz: FOSS, siehe https://www.ubuntu.com/legal/terms-and-policies/intellectual-property-policy
+- Website: https://www.ubuntu.com/server
+- 4GB RAM
+- 2 Prozessoren
 - HD1: 25G, 1 Partition, Swapfile 2G
-- HD2: 100G, LVM  
-
+- HD2: 100G, LVM
 LV Name | LV Pfad | Mountpoint | Größe  
 --------|---------|------------|------  
 var | /dev/vg_srv/var | /var | 10G  
 linbo | /dev/vg_srv/linbo | /srv/linbo | 40G  
 global | /dev/vg_srv/global | /srv/samba/global | 10G  
 default-school | /dev/vg_srv/default-school | /srv/samba/schools/default-school | 40G  
-
 - User: linuxmuster, Passwort: Muster!
 - SSH-Server installiert
 - bash-completion aktiviert
-- Netzwerk: IP 10.0.0.1/16, GW/DNS 10.0.0.254
+- Netzwerk: Host-only, IP 10.0.0.1/16, GW/DNS 10.0.0.254
 - Hostname: server.linuxmuster.lan
 - language-pack-de & -en installiert
 - Zeit: UTC, Zone Europe/Berlin
 - root-Passwort gesetzt: Muster!
 - ssh-Rootlogin aktiviert
 - lmn7-Repo eingerichtet
-- linuxmuster-base7 7.0.0-33 mit Abhängigkeiten vorinstalliert
-- Download: [lmn7-server-20180225.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-server-20180225.ova), 2.0G, MD5: 91f43fd371d572b701845809b7bb2bee
+- linuxmuster-base7 mit Abhängigkeiten vorinstalliert
+- Download: [lmn7-server-20180406.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-server-20180406.ova), 3,9G, MD5: a6ccc9a11b5c849509540dc26b344cc6
 
 ## Opsi
+Release 20180406
 - Ubuntu Server 16.04 LTS, deutsch, ohne Tottasten
+- Lizenz Ubuntu: FOSS, siehe https://www.ubuntu.com/legal/terms-and-policies/intellectual-property-policy
+- Website Ubuntu: https://www.ubuntu.com/server
+- Lizenz opsi: AGPLv3, siehe https://uib.de/de/opsi/opsi-lizenz-und-copyright/
+- Website opsi: https://uib.de
+- 4GB RAM
+- 2 Prozessoren
 - Platte: 100G, 1 Partition, Swapfile 2G
 - User: linuxmuster, Passwort: Muster!
 - SSH-Server installiert
 - bash-completion aktiviert
-- Netzwerk: IP 10.0.0.2/16, GW/DNS 10.0.0.254
+- Netzwerk: Host-only, IP 10.0.0.2/16, GW/DNS 10.0.0.254
 - Hostname: opsi.linuxmuster.lan
 - language-pack-de & -en installiert
 - Zeit: UTC, Zone Europe/Berlin
 - root-Passwort gesetzt: Muster!
 - ssh-Rootlogin aktiviert
 - lmn7-Repo eingerichtet
-- linuxmuster-opsi 1.1.0-0 mit Abhängigkeiten vorinstalliert
-- Download: [lmn7-opsi-20180217.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-opsi-20180217.ova), 1.6G, MD5: 7ec939a398ac1f79560cc523e17aa5b4
+- linuxmuster-opsi mit Abhängigkeiten vorinstalliert
+- Download: [lmn7-opsi-20180406.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-opsi-20180406.ova), 1.9G, MD5: 1f7847fe6198d3baecf86f1f01ec1140
 
 ## Dockerhost
-- Ubuntu Server 17.10, deutsch, ohne Tottasten
+Release 20180406
+- Ubuntu Server 18.04, deutsch, ohne Tottasten
+- Lizenz: FOSS, siehe https://www.ubuntu.com/legal/terms-and-policies/intellectual-property-policy
+- Website: https://www.ubuntu.com/server
+- 4GB RAM
+- 2 Prozessoren
 - Platte: 100G, 1 Partition, Swapfile 2G
 - User: linuxmuster, Passwort: Muster!
 - SSH-Server installiert
@@ -79,7 +94,8 @@ default-school | /dev/vg_srv/default-school | /srv/samba/schools/default-school 
 - ssh-Rootlogin aktiviert
 - lmn7-Repo eingerichtet
 - docker & docker-compose installiert
-- Download: [lmn7-docker-20180217.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-docker-20180217.ova), 1.3G, MD5: d02bb3d4450aa623017f256399b189e5
+- nginx-proxy installiert
+- Download: [lmn7-docker-20180406.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-docker-20180406.ova), 2,8G, MD5: 97a57c14654b4702bbdc35f6cd13a469
 
 Nach dem Import muss ggf. die Zuordnung der Netzwerkkarte angepasst werden:  
 - Hostonly oder Netzwerkbrücke auf internes Interface
