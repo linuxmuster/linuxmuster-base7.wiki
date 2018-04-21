@@ -157,24 +157,19 @@ Als Voraussetzung für das Setup muss die Firewall wie oben beschrieben eingeric
       `-h,        --help          : print this help`  
 - Die config-Option ermöglicht eine Ini-Datei mit Setupwerten anzugeben. Beispiel:  
       `[setup]`  
-      `servername = server`  
-      `domainname = linuxmuster.lan`  
-      `serverip = 10.0.0.1`  
-      `network = 10.0.0.0`  
       `opsiip = 10.0.0.2`  
       `dockerip = 10.0.0.3`  
       `mailip = 10.0.0.3`  
-      `firewallip = 10.0.0.254`  
-      `netmask = 255.255.0.0`  
-      `broadcast = 10.0.255.255`  
       `dhcprange = 10.0.0.100 10.0.0.200`  
-      `smtprelay =`  
-      `smtpuser =`  
-      `smtppw =`  
-      `iface = ens33`  
+      `smtprelay = mbox.belwue.de`  
+      `smtpuser = smtp@schule.de`  
+      `smtppw = @pAssword!`  
       `adminpw = @pAssword!`  
-      `sambadomain = LINUXMUSTER`  
-      `schoolname = Linuxmusterschule`  
+      `schoolname = Linuxmuster`
+      `location = Schönau`
+      `country = DE`
+      `state = BW`
+      `skipfw = False`
 
 - Zusammen mit der unattended-Option kann damit ein automatisches Setup gestartet werden.
 - `linuxmuster-setup.py` ohne Option aufgerufen, fragt zunächst alle benötigten Parameter ab und richtet dann das System inklusive Firewall ein.
