@@ -165,11 +165,11 @@ Als Voraussetzung für das Setup muss die Firewall wie oben beschrieben eingeric
       `smtpuser = smtp@schule.de`  
       `smtppw = @pAssword!`  
       `adminpw = @pAssword!`  
-      `schoolname = Linuxmuster`
-      `location = Schönau`
-      `country = DE`
-      `state = BW`
-      `skipfw = False`
+      `schoolname = Linuxmuster`  
+      `location = Schönau`  
+      `country = DE`  
+      `state = BW`  
+      `skipfw = False`  
 
 - Zusammen mit der unattended-Option kann damit ein automatisches Setup gestartet werden.
 - `linuxmuster-setup.py` ohne Option aufgerufen, fragt zunächst alle benötigten Parameter ab und richtet dann das System inklusive Firewall ein.
