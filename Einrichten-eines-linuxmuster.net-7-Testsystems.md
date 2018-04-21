@@ -107,7 +107,7 @@ Nach dem Import muss ggf. die Zuordnung der Netzwerkkarte angepasst werden:
 - Nach dem ersten Start als _root_ einloggen mit Passwort _Muster!_.
 - Das OPNsense Konsolenmenü erscheint:
 ![](opnsense-menue.png)
-- Die Netzwerk-Interfaces müssen neu zugeordnet werden (Menüpunkt 1). Unter KVM/VirtualBox heißen die Netzerkinterfaces _vtnet0_, _vtnet1_ usw., sonst _em0_, _em1_ usw.:
+- Die Netzwerk-Interfaces müssen neu zugeordnet werden (Menüpunkt 1). Unter KVM heißen die Netzerkinterfaces _vtnet0_, _vtnet1_ usw., sonst _em0_, _em1_ usw.:
   - em0/vtnet0 -> LAN
   - em1/vtnet1 -> WAN
   - em2/vtnet2 -> OPT1
@@ -122,17 +122,27 @@ Nach dem Import muss ggf. die Zuordnung der Netzwerkkarte angepasst werden:
 - Falls die Appliance mit den Standardeinstellungen betrieben wird, kann gleich mit der Aktualisierung weitergemacht werden.
 - Im anderen Fall kann man mit dem Skript _linuxmuster-prepare.py_ Anpassungen vornehmen:
   - Eine eigene IP-/Netzwerkonfiguration übergibt man mit dem Parameter `-n`:  
-    `linuxmuster-prepare.py -s -u -n 10.16.1.1/12` oder  
-    `linuxmuster-prepare.py -s -u -n 10.16.1.3/255.240.0.0`
+    `linuxmuster-prepare.py -s -u -n 192.168.0.1/16` oder  
+    `linuxmuster-prepare.py -s -u -n 192.168.0.1/255.255.0.0`
   - Einen eigenen Domänennamen übergibt man mit `-d`:  
-    `linuxmuster-prepare.py -s -u -d meineschule.de`
+    `linuxmuster-prepare.py -s -u -d schule.lan`
   - Das alles geht natürlich in einem Aufwasch:
-    `linuxmuster-prepare.py -s -u -d meineschule.de -n 10.16.1.1/12`
+    `linuxmuster-prepare.py -s -u -d schule.lan -n 192.168.0.1/16`
   - Einen Überblick über alle Optionen erhält man mit dem Parameter `-h`.
   - Wichtig: Das Default-Rootpasswort _Muster!_ darf nicht geändert werden, da die Setuproutine dieses voraussetzt.
   - Wurden Standardeinstellungen geändert, muss die Appliance neu gestartet werden.
 - Im letzten Vorbereitungsschritt muss die Appliance noch aktualisiert werden:  
   `# apt update && apt -y dist-upgrade`
+
+## Wichtige Zusatzinfo beim Einsatz der Appliance-Releases 20180406
+Aufgrund von Änderungen im Paket linuxmuster-prepare (ab Version 0.5.0) muss bei Verwendung der Appliances mit Release-Nr. 20180406 das Skript `linuxmuster-prepare` nach der Aktualisierung im letzten Vorbereitungsschritt noch einmal aufgerufen werden (s.o.). Bei späteren Appliance-Releases entfällt dieser zusätzliche Einrichtungsschritt.
+Das aktualisierte Skript bietet außerdem neue Optionen:
+- Nutzt man das schon eingerichtete Standardnetzwerk 10.0.0.0/16 kann man die Schalter `-e` bzw. `--default` anwenden. Setup- und Unattended-Modi werden dabei automatisch gesetzt. Die Eingabe verkürzt sich dann zum Beispiel auf:
+  `linuxmuster-prepare.py -e -p server`
+  Der Server wird dann mit IP-Adresse 10.0.0.1/16, Hostname _server_, Domänenname _linuxmuster.lan_ und Sambadomäne _LINUXMUSTER_ eingerichtet.
+- Will man die Netzwerkeinstellungen der Vorgängerersion **Babo** (10.16.0.0/12) benutzen, verwendet man die Optionen `o` bzw. `--do-it-like-babo`. Hierbei werden Setup- und Unattended-Modi wieder automatisch gesetzt (Beispiel):
+  `linuxmuster-prepare.py --do-it-like-babo -p server -d schule.lan`
+  Der Server wird dann mit IP-Adresse 10.16.1.1/12, Hostname _server_, Domänenname _schule.lan_ und Sambadomäne _SCHULE_ eingerichtet.
 
 # linuxmuster.net-Setup
 Als Voraussetzung für das Setup muss die Firewall wie oben beschrieben eingerichtet sein und alle Appliances über das interne Netz verbunden sein und Internetverbindung haben.
