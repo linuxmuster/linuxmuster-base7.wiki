@@ -119,15 +119,32 @@ Nach dem Import muss ggf. die Zuordnung der Netzwerkkarte angepasst werden:
 
 # Ersteinrichtung von Server-/Opsi-/Docker-Appliances
 - Nach dem ersten Start als _root_ einloggen mit Passwort _Muster!_.
-- Falls die Appliance mit den Standardeinstellungen betrieben wird, kann gleich mit der Aktualisierung weitergemacht werden.
-- Im anderen Fall kann man mit dem Skript _linuxmuster-prepare.py_ Anpassungen vornehmen:
+- Zunächst muss die Appliance mit dem Skript _linuxmuster-prepare.py_ für das Setup vorbereitet werden. Netzwerkadressen und Domänenname werden damit gesetzt:
   - Eine eigene IP-/Netzwerkonfiguration übergibt man mit dem Parameter `-n`:  
     `linuxmuster-prepare.py -s -u -n 192.168.0.1/16` oder  
-    `linuxmuster-prepare.py -s -u -n 192.168.0.1/255.255.0.0`
+    `linuxmuster-prepare.py -s -u -n 192.168.0.1/255.255.0.0`  
   - Einen eigenen Domänennamen übergibt man mit `-d`:  
-    `linuxmuster-prepare.py -s -u -d schule.lan`
-  - Das alles geht natürlich in einem Aufwasch:
-    `linuxmuster-prepare.py -s -u -d schule.lan -n 192.168.0.1/16`
+    `linuxmuster-prepare.py -s -u -d schule.lan`  
+  - Eine abweichende Firewall-IP setzt man mit `-f`:  
+    `linuxmuster-prepare.py -s -u -f 192.168.0.10`  
+  - Das alles geht natürlich in einem Aufwasch:  
+    `linuxmuster-prepare.py -s -u -d schule.lan -n 192.168.0.1/16 -f 192.168.0.10`  
+  - Minimaler Aufruf, wenn die Standard-Netzwerkeinstellungen (10.0.0.0/12) verwendet werden sollen:  
+    `linuxmuster-prepare -e|--default`  
+    Gesetzt wird damit:  
+    - Server: IP _10.0.0.1_, Hostname _server_  
+    - OPSI: IP _10.0.0.2_, Hostname _opsi_  
+    - Docker: IP _10.0.0.3_  
+    - Firewall-IP: _10.0.0.254_, Hostname _docker_  
+    - Domänename: _linuxmuster.lan_  
+  - Minimaler Aufruf, wenn die Netzwerkeinstellungen wie beim Babo-Release (10.16.0.0/12) verwendet werden sollen:  
+    `linuxmuster-prepare -o|--do-it-like-babo`  
+    Gesetzt wird damit:  
+    - Server: IP _10.16.1.1_, Hostname _server_  
+    - OPSI: IP _10.16.1.2_, Hostname _opsi_  
+    - Docker: IP _10.16.1.3_  
+    - Firewall-IP: _10.16.1.254_, Hostname _docker_  
+    - Domänename: _linuxmuster.lan_  
   - Einen Überblick über alle Optionen erhält man mit dem Parameter `-h`.
   - Wichtig: Das Default-Rootpasswort _Muster!_ darf nicht geändert werden, da die Setuproutine dieses voraussetzt.
   - Wurden Standardeinstellungen geändert, muss die Appliance neu gestartet werden.
