@@ -25,7 +25,7 @@ Nach dem Import muss ggf. die Zuordnung der Netzwerkkarten angepasst werden:
 - Netzwerkkarte 3: Optional für WLAN/Gästenetz, Hostonly oder Netzwerkbrücke auf internes Interface
 
 ## Server
-Release 20180406
+Release 20180427
 - Ubuntu Server 18.04, deutsch, ohne Tottasten
 - Lizenz: FOSS, siehe https://www.ubuntu.com/legal/terms-and-policies/intellectual-property-policy
 - Website: https://www.ubuntu.com/server
@@ -52,7 +52,7 @@ default-school | /dev/vg_srv/default-school | /srv/samba/schools/default-school 
 - ssh-Rootlogin aktiviert
 - lmn7-Repo eingerichtet
 - linuxmuster-base7 mit Abhängigkeiten vorinstalliert
-- Download: [lmn7-server-20180406.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-server-20180406.ova), 3,9G, MD5: a6ccc9a11b5c849509540dc26b344cc6
+- Download: [lmn7-server-20180427.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-server-20180427.ova), 1,7G, MD5: 3a0231fcfa3a2298c501cc9f62f108c6
 
 ## Opsi
 Release 20180406
@@ -78,7 +78,7 @@ Release 20180406
 - Download: [lmn7-opsi-20180406.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-opsi-20180406.ova), 1.9G, MD5: 1f7847fe6198d3baecf86f1f01ec1140
 
 ## Dockerhost
-Release 20180406
+Release 20180427
 - Ubuntu Server 18.04, deutsch, ohne Tottasten
 - Lizenz: FOSS, siehe https://www.ubuntu.com/legal/terms-and-policies/intellectual-property-policy
 - Website: https://www.ubuntu.com/server
@@ -97,7 +97,7 @@ Release 20180406
 - lmn7-Repo eingerichtet
 - docker & docker-compose installiert
 - nginx-proxy installiert
-- Download: [lmn7-docker-20180406.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-docker-20180406.ova), 2,8G, MD5: 97a57c14654b4702bbdc35f6cd13a469
+- Download: [lmn7-docker-20180427.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-docker-20180427.ova), 927M, MD5: 426efa3ee0e48194b4af9d7522de05f1
 
 Nach dem Import muss ggf. die Zuordnung der Netzwerkkarte angepasst werden:  
 - Hostonly oder Netzwerkbrücke auf internes Interface
