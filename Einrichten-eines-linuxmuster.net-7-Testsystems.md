@@ -147,7 +147,7 @@ Nach dem Import muss ggf. die Zuordnung der Netzwerkkarte angepasst werden:
     - Domänename: _linuxmuster.lan_  
   - Einen Überblick über alle Optionen erhält man mit dem Parameter `-h`.
   - Wichtig: Das Default-Rootpasswort _Muster!_ darf nicht geändert werden, da die Setuproutine dieses voraussetzt.
-  - Wurden Standardeinstellungen geändert, muss die Appliance neu gestartet werden.
+  - Nach der Vorbereitung mit _linuxmuster-prepare.py_ muss die Appliance neu gestartet werden.
 - Im letzten Vorbereitungsschritt muss die Appliance noch aktualisiert werden:  
   `# apt update && apt -y dist-upgrade`
 
