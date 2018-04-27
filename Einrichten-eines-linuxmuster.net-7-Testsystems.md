@@ -134,16 +134,16 @@ Nach dem Import muss ggf. die Zuordnung der Netzwerkkarte angepasst werden:
     Gesetzt wird damit:  
     - Server: IP _10.0.0.1_, Hostname _server_  
     - OPSI: IP _10.0.0.2_, Hostname _opsi_  
-    - Docker: IP _10.0.0.3_  
-    - Firewall-IP: _10.0.0.254_, Hostname _docker_  
+    - Docker: IP _10.0.0.3_, Hostname _docker_  
+    - Firewall-IP: _10.0.0.254_, Hostname _firewall_  
     - Domänename: _linuxmuster.lan_  
   - Minimaler Aufruf, wenn die Netzwerkeinstellungen wie beim Babo-Release (10.16.0.0/12) verwendet werden sollen:  
     `linuxmuster-prepare -o|--do-it-like-babo`  
     Gesetzt wird damit:  
     - Server: IP _10.16.1.1_, Hostname _server_  
     - OPSI: IP _10.16.1.2_, Hostname _opsi_  
-    - Docker: IP _10.16.1.3_  
-    - Firewall-IP: _10.16.1.254_, Hostname _docker_  
+    - Docker: IP _10.16.1.3_, Hostname _docker_  
+    - Firewall-IP: _10.16.1.254_, Hostname _firewall_  
     - Domänename: _linuxmuster.lan_  
   - Einen Überblick über alle Optionen erhält man mit dem Parameter `-h`.
   - Wichtig: Das Default-Rootpasswort _Muster!_ darf nicht geändert werden, da die Setuproutine dieses voraussetzt.
