@@ -204,7 +204,7 @@ Als Voraussetzung für das Setup muss die Firewall wie oben beschrieben eingeric
       `state = BW`  
       `skipfw = False`  
 
-- Zusammen mit dem Paramter --unattended kann mit beiden Optionen ein automatisches Setup gestartet werden.
+- Zusammen mit dem Parameter _--unattended_ kann mit beiden Optionen ein automatisches Setup gestartet werden.
 - `linuxmuster-setup.py` ohne Parameter aufgerufen, fragt zunächst alle benötigten Werte ab und richtet dann das System inklusive Firewall ein.
 - Um die Opsi- bzw. Docker-Appliance zu konfigurieren, gibt man einfach an der entsprechende Stelle im Setup die zuvor mit _linuxmuster-prepare_ vergebenen IP-Adressen der Appliances ein:  
 ![](dockerhost-setup.png)
