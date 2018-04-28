@@ -151,16 +151,6 @@ Nach dem Import muss ggf. die Zuordnung der Netzwerkkarte angepasst werden:
 - Im letzten Vorbereitungsschritt muss die Appliance noch aktualisiert werden:  
   `# apt update && apt -y dist-upgrade`
 
-### Wichtige Zusatzinfo beim Einsatz der Appliance-Releases 20180406
-Aufgrund von Änderungen im Paket _linuxmuster-prepare_ (ab Version 0.5.0) muss bei Verwendung der Appliances mit Release-Nr. 20180406 das Skript `linuxmuster-prepare.py` nach der Aktualisierung im letzten Vorbereitungsschritt noch einmal aufgerufen werden (s.o.). Bei späteren Appliance-Releases entfällt dieser zusätzliche Einrichtungsschritt.
-Das aktualisierte Skript bietet außerdem neue Optionen:
-- Nutzt man das schon eingerichtete Standardnetzwerk 10.0.0.0/16 kann man die Schalter `-e` bzw. `--default` anwenden. Setup- und Unattended-Modi werden dabei automatisch gesetzt. Die Eingabe verkürzt sich dann zum Beispiel auf:  
-  `linuxmuster-prepare.py -e -p server`  
-  Der Server wird dann mit IP-Adresse 10.0.0.1/16, Hostname _server_, Domänenname _linuxmuster.lan_ und Sambadomäne _LINUXMUSTER_ eingerichtet.
-- Will man die Netzwerkeinstellungen der Vorgängerersion **Babo** (10.16.0.0/12) benutzen, verwendet man die Optionen `o` bzw. `--do-it-like-babo`. Hierbei werden Setup- und Unattended-Modi wieder automatisch gesetzt (Beispiel):  
-  `linuxmuster-prepare.py --do-it-like-babo -p server -d schule.lan`  
-  Der Server wird dann mit IP-Adresse 10.16.1.1/12, Hostname _server_, Domänenname _schule.lan_ und Sambadomäne _SCHULE_ eingerichtet.
-
 # linuxmuster.net-Setup
 Als Voraussetzung für das Setup muss die Firewall wie oben beschrieben eingerichtet sein und alle Appliances über das interne Netz verbunden sein und Internetverbindung haben.
 
