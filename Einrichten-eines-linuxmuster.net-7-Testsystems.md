@@ -164,16 +164,32 @@ Das aktualisierte Skript bietet außerdem neue Optionen:
 # linuxmuster.net-Setup
 Als Voraussetzung für das Setup muss die Firewall wie oben beschrieben eingerichtet sein und alle Appliances über das interne Netz verbunden sein und Internetverbindung haben.
 
-- Das Setup wird über den Befehl `linuxmuster-setup.py` gestartet:  
+- Das Setup wird über den Befehl `linuxmuster-setup.py` gestartet. Es können sämtliche Setup-Werte als Kommandozeilenparameter übergeben werden:  
       `root@server:~# linuxmuster-setup.py -h`  
       `Usage: linuxmuster-setup.py [options]`  
       `[options] may be:`  
-      `-c <file>, --config=<file> : path to ini file with setup values`  
-      `-u,        --unattended    : unattended mode, do not ask questions`  
-      `-s,        --skip-fw       : skip firewall setup per ssh`  
-      `-h,        --help          : print this help`  
-- Die config-Option ermöglicht eine Ini-Datei mit Setupwerten anzugeben. Beispiel:  
+      ` -n <hostname>,   --servername=<hostname>   : Set server hostname.`  
+      ` -d <domainname>, --domainname=<domainname> : Set domainname.`  
+      ` -r <dhcprange>,  --dhcprange=<dhcprange>   : Set dhcp range.`  
+      ` -o <opsiip>,     --opsiip=<opsiip>         : Set opsi ip.`  
+      ` -k <dockerip>,   --dockerip=<dockerip>     : Set docker ip.`  
+      ` -m <mailip>,     --mailip=<mailip>         : Set mailserver ip.`  
+      ` -a <adminpw>,    --adminpw=<adminpw>       : Set admin password.`  
+      ` -y <smtprelay>,  --smtprelay=<smtprelay>   : Set smtp relay.`  
+      ` -t <smtpuser>,   --smtpuser=<smtpuser>     : Set smtp user.`  
+      ` -p <smtppw>,     --smtppw=<smtppw>         : Set smtp user password.`  
+      ` -e <schoolname>, --schoolname=<schoolname> : Set school name.`  
+      ` -l <location>,   --location=<location>     : Set school location.`  
+       `-z <country>,    --country=<country>       : Set school country.`  
+      ` -v <state>,      --country=<state>         : Set school state.`  
+      `-c <file>,        --config=<file>           : path to ini file with setup values`  
+      `-u,               --unattended              : unattended mode, do not ask questions`  
+      `-s,               --skip-fw                 : skip firewall setup per ssh`  
+      `-h,               --help                    : print this help`  
+- Außerdem ermöglicht der Parameter _--config_ eine Ini-Datei mit Setupwerten anzugeben. Beispiel:  
       `[setup]`  
+      `servername = server`  
+      `domainname = linuxmuster.lan`  
       `opsiip = 10.0.0.2`  
       `dockerip = 10.0.0.3`  
       `mailip = 10.0.0.3`  
@@ -188,8 +204,8 @@ Als Voraussetzung für das Setup muss die Firewall wie oben beschrieben eingeric
       `state = BW`  
       `skipfw = False`  
 
-- Zusammen mit der unattended-Option kann damit ein automatisches Setup gestartet werden.
-- `linuxmuster-setup.py` ohne Option aufgerufen, fragt zunächst alle benötigten Parameter ab und richtet dann das System inklusive Firewall ein.
+- Zusammen mit dem Paramter --unattended kann mit beiden Optionen ein automatisches Setup gestartet werden.
+- `linuxmuster-setup.py` ohne Parameter aufgerufen, fragt zunächst alle benötigten Werte ab und richtet dann das System inklusive Firewall ein.
 - Um die Opsi- bzw. Docker-Appliance zu konfigurieren, gibt man einfach an der entsprechende Stelle im Setup die zuvor mit _linuxmuster-prepare_ vergebenen IP-Adressen der Appliances ein:  
 ![](dockerhost-setup.png)
 - Der Docker-Mailserver wird eingerichtet, wenn man beim Setup die IP der Appliance auswählt, auf der er gehostet werden soll:  
