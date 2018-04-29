@@ -171,11 +171,11 @@ Als Voraussetzung für das Setup muss die Firewall wie oben beschrieben eingeric
       ` -e <schoolname>, --schoolname=<schoolname> : Set school name.`  
       ` -l <location>,   --location=<location>     : Set school location.`  
        `-z <country>,    --country=<country>       : Set school country.`  
-      ` -v <state>,      --country=<state>         : Set school state.`  
-      ` -c <file>,        --config=<file>          : path to ini file with setup values`  
-      ` -u,               --unattended             : unattended mode, do not ask questions`  
-      ` -s,               --skip-fw                : skip firewall setup per ssh`  
-      ` -h,               --help                   : print this help`  
+      ` -v <state>,      --state=<state>           : Set school state.`  
+      ` -c <file>,       --config=<file>           : path to ini file with setup values`  
+      ` -u,              --unattended              : unattended mode, do not ask questions`  
+      ` -s,              --skip-fw                 : skip firewall setup per ssh`  
+      ` -h,              --help                    : print this help`  
 - Außerdem ermöglicht der Parameter _--config_ eine Ini-Datei mit Setupwerten anzugeben. Beispiel:  
       `[setup]`  
       `servername = server`  
