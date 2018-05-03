@@ -5,8 +5,9 @@ Es stehen Firewall-, Server-, Opsi- und Docker-Appliances zum Download zur Verf√
 Wer wissen will, wie die hier zum Download angebotenen Appliances vorbereitet wurden, kann [hier](https://github.com/linuxmuster/linuxmuster-prepare/blob/master/README.md) nachschauen.
 
 ## Firewall
-Release 20180406
-- OPNsense 17.7.12
+Release 20180503
+- OPNsense 18.1.6
+- mit Plugin web-proxy-sso
 - Lizenz: OPNsense BSD 2-Clause "Simplified" or "FreeBSD" license
 - Website: https://opnsense.org
 - 10GB HD
@@ -17,7 +18,7 @@ Release 20180406
 - Netzwerkkarte 3: OPT1, unkonfiguriert
 - Root-Passwort: Muster!
 - SSH-Zugriff mit Passwort & Key ist aktiviert
-- Download: [lmn7-opnsense-20180406.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-opnsense-20180406.ova), 706M, MD5: a0327b1aab126f7e2add9796c665067a
+- Download: [lmn7-opnsense-20180503.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-opnsense-20180503.ova), 1,3G, MD5: 1ef0d17f496e6d4f8d83f3b9bbba89f5
 
 Nach dem Import muss ggf. die Zuordnung der Netzwerkkarten angepasst werden:
 - Netzwerkkarte 1: Hostonly oder Netzwerkbr√ºcke auf internes Interface
