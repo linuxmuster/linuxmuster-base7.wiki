@@ -7,7 +7,7 @@
 # [Ersteinrichtung der Appliances](Ersteinrichtung-der-Appliances)
 - [Hinweis](Ersteinrichtung-der-Appliances#hinweis)
 - [OPNsense Firewall](Ersteinrichtung-der-Appliances#opnsense-firewall)
-- [Server/Opsi/Docker](Ersteinrichtung-der-Appliances#server-opsi-docker)
+- [Server/Opsi/Docker](Ersteinrichtung-der-Appliances#serveropsidocker)
 # [Setup und Inbetriebnahme des Systems](Setup-und-Inbetriebnahme-des-Systems)
 - [linuxmuster.net-Setup](Setup-und-Inbetriebnahme-des-Systems#linuxmusternet-setup)
 - [Firewall und Proxy-Authentifizierung](Setup-und-Inbetriebnahme-des-Systems#firewall-und-proxy-authentifizierung)
