@@ -155,9 +155,9 @@ Nach dem Import muss ggf. die Zuordnung der Netzwerkkarte angepasst werden:
 # linuxmuster.net-Setup
 Als Voraussetzung für das Setup muss die Firewall wie oben beschrieben eingerichtet sein und alle Appliances über das interne Netz verbunden sein und Internetverbindung haben.
 
-- Das Setup wird über den Befehl `linuxmuster-setup.py` gestartet. Es können sämtliche Setup-Werte als Kommandozeilenparameter übergeben werden:  
-      `root@server:~# linuxmuster-setup.py -h`  
-      `Usage: linuxmuster-setup.py [options]`  
+- Das Setup wird über den Befehl `linuxmuster-setup` gestartet. Es können sämtliche Setup-Werte als Kommandozeilenparameter übergeben werden:  
+      `root@server:~# linuxmuster-setup -h`  
+      `Usage: linuxmuster-setup [options]`  
       `[options] may be:`  
       ` -n <hostname>,   --servername=<hostname>   : Set server hostname.`  
       ` -d <domainname>, --domainname=<domainname> : Set domainname.`  
@@ -196,7 +196,7 @@ Als Voraussetzung für das Setup muss die Firewall wie oben beschrieben eingeric
       `skipfw = False`  
 
 - Zusammen mit dem Parameter _--unattended_ kann mit beiden Optionen ein automatisches Setup gestartet werden.
-- `linuxmuster-setup.py` ohne Parameter aufgerufen, fragt zunächst alle benötigten Werte ab und richtet dann das System inklusive Firewall ein.
+- `linuxmuster-setup` ohne Parameter aufgerufen, fragt zunächst alle benötigten Werte ab und richtet dann das System inklusive Firewall ein.
 - Um die Opsi- bzw. Docker-Appliance zu konfigurieren, gibt man einfach an der entsprechende Stelle im Setup die zuvor mit _linuxmuster-prepare_ vergebenen IP-Adressen der Appliances ein:  
 ![](dockerhost-setup.png)
 - Der Docker-Mailserver wird eingerichtet, wenn man beim Setup die IP der Appliance auswählt, auf der er gehostet werden soll:  
@@ -206,18 +206,21 @@ Es ist also auch möglich den Mailserver auf der Server-Appliance einzurichten.
 - Die Setupwerte werden unter _/var/lib/linuxmuster/setup.ini_ gesichert.
 - **Wichtig**: Das Administrator-Passwort, das beim Setup eingegeben werden muss, wird auf allen Appliances als Rootpasswort und außerdem für den Benutzer _global-admin_  gesetzt.
 
-# Firewall - Proxy
-- Nach dem Setup gestattet die Firewall nur dem Server ungehinderten Zugriff auf das Internet.
+# Firewall - Proxy-Authentifizierung
+- Nach dem Setup gestattet die Firewall nur den Servern ungehinderten Zugriff auf das Internet.
 - Clients können nur über den OPNsense-Webproxy ins Internet. Dieser muss im Clientbetriebssystem an der entsprechenden Stelle eingetragen werden:
   - Proxyadresse (muss mit FQDN eingetragen werden), z. Bsp. _firewall.linuxmuster.lan:3128_.
   - für alle Protokolle (http, https, ftp).
-  - Lokales Netz und Domäne (z. Bsp. _*.linuxmuster.net_) ausnehmen.
+  - Lokales Netz, _localhost_ und Internetdomäne (z. Bsp. _*.linuxmuster.net_) ausnehmen.
 - Die Client-Browser müssen so konfiguriert sein, dass sie die Firewalleinstellungen des Systems verwenden.
 - Danach müssen sich die Nutzer für den Internetzugriff authentifizieren.
 - Zugriff von außen ist gesperrt. Portweiterleitungsregeln für _ssh_, _https_, _ldaps_, _smtp_ sind angelegt aber nicht aktiviert.
-- Zugriff auf das OPNsense-Webgui geschieht über die Adresse _https://firewall_.
-Das selbstsignierte Serverzertifikat muss akzeptiert werden.
-- AD-Gruppen zur Beschränkung des Internet-Zugangs können im Webgui unter _System | Zugang | Server | linuxmuster | Erweiterte Abfrage_ eingetragen werden.
+- Zugriff auf das OPNsense-Webgui geschieht über die Adresse _https://firewall.<domain>_.
+- Das selbstsignierte Serverzertifikat muss akzeptiert werden.
+- Zusätzliche AD-Gruppen zur Beschränkung des Internet-Zugangs können im Webgui unter _System | Zugang | Server | linuxmuster | Erweiterte Abfrage_ eingetragen werden. Per Default sind alle User in der Gruppe _internet_, die zum Surfen berechtigt.
+- Ab OPNSense 18.1 ist Single Sign On (SSO) in der Firewall-Appliance vorkonfiguriert. Um es zu aktivieren so vorgehen:
+  - Zunächst in der Webgui unter _System | Zugang | Prüfer_ die Authentifizierung testen. Als Authentifizierungsserver _linuxmuster_ auswählen falls noch nicht ausgewählt.
+![OPNsense Authentifizierungsprüfer](./web-proxy-auth-test.png)
 
 # Serverzertifikate
 Das Setup erzeugt eine CA und mit deren Root-Zertifikat selbstsignierte Serverzertifikate für Server und Firewall. Das Root-Zertifikat ist unter _/etc/linuxmuster/ssl/cacert.crt_ abgelegt und kann auf den Clients importiert werden.  
@@ -233,8 +236,11 @@ Der Domänenbeitritt kann mit dem User _global-admin_ und dem beim Setup angegeb
 
 # Workstationsimport
 - wird jetzt so aufgerufen:  
-  `# linuxmuster-import-devices.py`
+  `# linuxmuster-import-devices`
 - Die Workstationsdatei für die Default-School liegt unter _/etc/linuxmuster/sophomorix/default-school/devices.csv_.
+- Ein Eintrag für einen Rechner muss z. Bsp so aussehen:  
+  `r100;r100-pc01;win10-efi;00:50:56:3E:A5:7C;10.0.100.1;;;;computer;;2`
+  Feld 9 enthält die Rolle des Geräts, Feld 10 ist reserviert/ungenutzt. Näheres siehe Manpage von _devices.csv_.
 
 # LDAP-Bind
 LDAP/AD können mit der Benutzer-DN  
@@ -246,7 +252,6 @@ abgefragt werden. Das Passwort ist unter _/etc/linuxmuster/.secret/global-bindus
   - Reverse Proxy mit FQDN - Portweiterleitung, alle Container benötigen DNS-Namen.
 - Setup:
   - modularisiert (Hauptsetup mit Firewall & Server, einzelne für opsi & docker)
-  - quota aktivieren, quota-Paket installieren, usrquota, grpquota aus fstab raus.
 - Skript, das weitere Appliances mit Ubuntu-Server nach dem Setup integriert.
 - Zweite Platte für Opsi-Appliance.
 - linuxmuster-prepare:
@@ -258,6 +263,7 @@ abgefragt werden. Das Passwort ist unter _/etc/linuxmuster/.secret/global-bindus
   - linuxmuster-schooladd --local --name='ABC' --size='100G'
 - bash ini datei parser
 - externer Domainname
+- let's encrypt integrieren
 - Setup:
   - Standardrange: 10.0.255.1 - 254
   - Standardrange: kein Setupeintrag, keine freie Range
