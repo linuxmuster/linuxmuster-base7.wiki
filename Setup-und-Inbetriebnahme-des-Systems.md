@@ -1,5 +1,3 @@
-# Setup und Inbetriebnahme des Systems
-
 ## linuxmuster.net-Setup
 Als Voraussetzung für das Setup muss die Firewall wie oben beschrieben eingerichtet sein und alle Appliances über das interne Netz verbunden sein und Internetverbindung haben.
 

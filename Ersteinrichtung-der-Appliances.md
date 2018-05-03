@@ -1,5 +1,3 @@
-# Ersteinrichtung der Appliances
-
 Nach dem Import muss ggf. die Zuordnung der Netzwerkkarte angepasst werden:  
 - Hostonly oder Netzwerkbrücke auf internes Interface
 

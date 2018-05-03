@@ -1,4 +1,3 @@
-# ToDo
 - Docker:
   - Reverse Proxy mit FQDN - Portweiterleitung, alle Container benötigen DNS-Namen.
 - Setup:
