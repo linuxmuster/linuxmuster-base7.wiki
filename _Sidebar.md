@@ -9,7 +9,7 @@
 - [OPNsense Firewall](Ersteinrichtung-der-Appliances#opnsense-firewall)
 - [Server/Opsi/Docker](Ersteinrichtung-der-Appliances#server-opsi-docker)
 # [Setup und Inbetriebnahme des Systems](Setup-und-Inbetriebnahme-des-Systems)
-- [linuxmuster.net-Setup](Setup-und-Inbetriebnahme-des-Systems#linuxmuster.net-setup)
+- [linuxmuster.net-Setup](Setup-und-Inbetriebnahme-des-Systems#linuxmusternet-setup)
 - [Firewall und Proxy-Authentifizierung](Setup-und-Inbetriebnahme-des-Systems#firewall-und-proxy-authentifizierung)
 - [Serverzertifikate](Setup-und-Inbetriebnahme-des-Systems#serverzertifikate)
 - [Testuser anlegen](Setup-und-Inbetriebnahme-des-Systems#testuser-anlegen)
