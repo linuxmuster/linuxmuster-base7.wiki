@@ -1,0 +1,105 @@
+# Setup und Inbetriebnahme des Systems
+
+## linuxmuster.net-Setup
+Als Voraussetzung für das Setup muss die Firewall wie oben beschrieben eingerichtet sein und alle Appliances über das interne Netz verbunden sein und Internetverbindung haben.
+
+- Das Setup wird über den Befehl `linuxmuster-setup` gestartet. Es können sämtliche Setup-Werte als Kommandozeilenparameter übergeben werden:  
+      `root@server:~# linuxmuster-setup -h`  
+      `Usage: linuxmuster-setup [options]`  
+      `[options] may be:`  
+      ` -n <hostname>,   --servername=<hostname>   : Set server hostname.`  
+      ` -d <domainname>, --domainname=<domainname> : Set domainname.`  
+      ` -r <dhcprange>,  --dhcprange=<dhcprange>   : Set dhcp range.`  
+      ` -o <opsiip>,     --opsiip=<opsiip>         : Set opsi ip.`  
+      ` -k <dockerip>,   --dockerip=<dockerip>     : Set docker ip.`  
+      ` -m <mailip>,     --mailip=<mailip>         : Set mailserver ip.`  
+      ` -a <adminpw>,    --adminpw=<adminpw>       : Set admin password.`  
+      ` -y <smtprelay>,  --smtprelay=<smtprelay>   : Set smtp relay.`  
+      ` -t <smtpuser>,   --smtpuser=<smtpuser>     : Set smtp user.`  
+      ` -p <smtppw>,     --smtppw=<smtppw>         : Set smtp user password.`  
+      ` -e <schoolname>, --schoolname=<schoolname> : Set school name.`  
+      ` -l <location>,   --location=<location>     : Set school location.`  
+       `-z <country>,    --country=<country>       : Set school country.`  
+      ` -v <state>,      --state=<state>           : Set school state.`  
+      ` -c <file>,       --config=<file>           : path to ini file with setup values`  
+      ` -u,              --unattended              : unattended mode, do not ask questions`  
+      ` -s,              --skip-fw                 : skip firewall setup per ssh`  
+      ` -h,              --help                    : print this help`  
+- Außerdem ermöglicht der Parameter _--config_ eine Ini-Datei mit Setupwerten anzugeben. Beispiel:  
+      `[setup]`  
+      `servername = server`  
+      `domainname = linuxmuster.lan`  
+      `opsiip = 10.0.0.2`  
+      `dockerip = 10.0.0.3`  
+      `mailip = 10.0.0.3`  
+      `dhcprange = 10.0.0.100 10.0.0.200`  
+      `smtprelay = mbox.belwue.de`  
+      `smtpuser = smtp@schule.de`  
+      `smtppw = @pAssword!`  
+      `adminpw = @pAssword!`  
+      `schoolname = Linuxmuster`  
+      `location = Schönau`  
+      `country = DE`  
+      `state = BW`  
+      `skipfw = False`  
+
+- Zusammen mit dem Parameter _--unattended_ kann mit beiden Optionen ein automatisches Setup gestartet werden.
+- `linuxmuster-setup` ohne Parameter aufgerufen, fragt zunächst alle benötigten Werte ab und richtet dann das System inklusive Firewall ein.
+- Um die Opsi- bzw. Docker-Appliance zu konfigurieren, gibt man einfach an der entsprechende Stelle im Setup die zuvor mit _linuxmuster-prepare_ vergebenen IP-Adressen der Appliances ein:  
+![](dockerhost-setup.png)
+- Der Docker-Mailserver wird eingerichtet, wenn man beim Setup die IP der Appliance auswählt, auf der er gehostet werden soll:  
+![](mailserver-setup.png)  
+Es ist also auch möglich den Mailserver auf der Server-Appliance einzurichten.
+- Nach dem das Setup durchgelaufen ist, muss der Server neu gestartet werden.
+- Die Setupwerte werden unter _/var/lib/linuxmuster/setup.ini_ gesichert.
+- **Wichtig**: Das Administrator-Passwort, das beim Setup eingegeben werden muss, wird auf allen Appliances als Rootpasswort und außerdem für den Benutzer _global-admin_  gesetzt.
+
+## Firewall und Proxy-Authentifizierung
+- Der Zugriff auf das OPNsense-Webgui geschieht über die Adresse _https://firewall.<domain>_.
+- Das selbstsignierte Serverzertifikat muss akzeptiert werden.
+- Zugriff von außen ist gesperrt. Portweiterleitungsregeln für _ssh_, _https_, _ldaps_, _smtp_ sind angelegt aber nicht aktiviert.
+- Ebenso eine Regel, die aus dem _LAN_ uneingeschränkten Internetzugriff erlaubt (siehe _Firewall | Regeln | LAN_ im Webgui).
+- Ansonsten gestattet die Firewall nur den Servern unbeschränkten Zugriff auf das Internet.
+- Clients können nur über den OPNsense-Webproxy ins Internet. Dieser muss im Clientbetriebssystem an der entsprechenden Stelle eingetragen werden:
+  - Proxyadresse (muss mit FQDN eingetragen werden), z. Bsp. _firewall.linuxmuster.lan:3128_.
+  - Für alle Protokolle (http, https, ftp).
+  - Lokales Netz, _localhost_ und Internetdomäne (z. Bsp. _*.linuxmuster.net_) ausnehmen.
+- Die Client-Browser müssen so konfiguriert sein, dass sie die Firewalleinstellungen des Systems verwenden.
+- Danach müssen sich die Nutzer für den Internetzugriff authentifizieren, falls man nicht wie unten beschrieben SSO aktiviert.
+- Zusätzliche AD-Gruppen zur Beschränkung des Internet-Zugangs können im Webgui unter _System | Zugang | Server | linuxmuster | Erweiterte Abfrage_ eingetragen werden. Per Default sind alle User in der Gruppe _internet_, die zum Surfen berechtigt.
+- Ab OPNSense 18.1 ist Single Sign-On (SSO) in der Firewall-Appliance vorkonfiguriert. Um es zu aktivieren so vorgehen:
+  - Zunächst in der Webgui unter _System | Zugang | Prüfer_ die Authentifizierung testen. Als Authentifizierungsserver _linuxmuster_ auswählen falls noch nicht ausgewählt.
+![OPNsense Authentifizierungsprüfer](./web-proxy-auth-test.png)
+  Danach einfach einen gültigen Benutzernamen mit Passwort eingeben und _Test_ betätigen.
+  - Ist der Test erfolgreich kann im nächsten Schritt SSO eingerichtet werden.
+  - Dazu unter _Dienste | Web-Proxy | Single Sign-On_ rechts oben den Reiter _Kerberos Authentication_ auswählen.
+  - Weiter unten auf der Seite im Bereich _Key Table Creation_ im Feld _AD admin login_ den User _global-admin_ eintragen. Darunter das Admin-Passwort eingeben, das beim Setup vergeben wurde.
+  - Die Schaltfläche _Create Key Table_ bindet den Web-Proxy an das Samba-AD an.
+  ![OPNsense SSO](./web-proxy-sso.png)
+  - Ob SSO funktioniert kann man danach mit gültigen Accountdaten über die Schaltfläche _Test Kerberos login_ prüfen.
+  - Nach erfolgreichem Test können die Benutzer nach erfolgter Domänenanmeldung am Client ohne weitere Authentifizierung surfen.
+
+## Serverzertifikate
+Das Setup erzeugt eine CA und mit deren Root-Zertifikat selbstsignierte Serverzertifikate für Server und Firewall. Das Root-Zertifikat ist unter _/etc/linuxmuster/ssl/cacert.crt_ abgelegt und kann auf den Clients importiert werden.  
+Der CA-Root-Key liegt unter _/etc/linuxmuster/ssl/cakey.pem_ und ist mit einem Passwort gesichert, das unter _/etc/linuxmuster/.secret/cakey_ abgelegt ist.
+
+## Testuser anlegen
+Das Skript  
+`/usr/share/linuxmuster/examples/create-testusers.py`  
+legt die üblichen Verdächtigen an. Passwort ist für alle User _LinuxMuster!_.
+
+## Domänenbeitritt
+Der Domänenbeitritt kann mit dem User _global-admin_ und dem beim Setup angegebenen Administrator-Passwort durchgeführt werden. Alternativ kann der Benutzer _Administrator_ verwendet werden, dessen Passwort unter _/etc/linuxmuster/.secret/administrator_ gespeichert ist.
+
+## Workstationsimport
+- wird jetzt so aufgerufen:  
+  `# linuxmuster-import-devices`
+- Die Workstationsdatei für die Default-School liegt unter _/etc/linuxmuster/sophomorix/default-school/devices.csv_.
+- Ein Eintrag für einen Rechner muss z. Bsp so aussehen:  
+  `r100;r100-pc01;win10-efi;00:50:56:3E:A5:7C;10.0.100.1;;;;computer;;2`
+  Feld 9 enthält die Rolle des Geräts, Feld 10 ist reserviert/ungenutzt. Näheres siehe Manpage von _devices.csv_.
+
+## LDAP-Bind
+LDAP/AD können mit der Benutzer-DN  
+`CN=global-binduser,OU=Management,OU=GLOBAL,DC=linuxmuster,DC=lan`
+abgefragt werden. Das Passwort ist unter _/etc/linuxmuster/.secret/global-binduser_ abgelegt.

@@ -1,0 +1,31 @@
+# ToDo
+- Docker:
+  - Reverse Proxy mit FQDN - Portweiterleitung, alle Container benötigen DNS-Namen.
+- Setup:
+  - modularisiert (Hauptsetup mit Firewall & Server, einzelne für opsi & docker)
+- Skript, das weitere Appliances mit Ubuntu-Server nach dem Setup integriert.
+- Zweite Platte für Opsi-Appliance.
+- linuxmuster-prepare:
+  - alle Appliances mit 2. Platte provisionieren.
+- Domänenaufnahme der Appliances beim Setup
+- Beispielnutzer-Skript:
+  - Rückmeldecode sophomorix überprüfen
+- linuxmuster-Skript um weitere Schulen anzulegen:
+  - linuxmuster-schooladd --local --name='ABC' --size='100G'
+- bash ini datei parser
+- externer Domainname
+- let's encrypt integrieren
+- Setup:
+  - Standardrange: 10.0.255.1 - 254
+  - Standardrange: kein Setupeintrag, keine freie Range
+  - Abfrage smtp authentifizierung /Username/Passwort muss noch getestet werden
+- Maildienst
+  - Anmeldung ohne Domänenname (frayka statt frayka@linuxmuster.lan)
+  - userfilter für Mailbenutzung (memberof=mail/internet)
+  - spätere Änderung der Maildomäne über Tool (postconf -e oder main.cf)
+- Klartext-Passwort des Admins muss am Ende des Setups noch entfernt werden.
+- LINBO:
+  - VirtualBox Icon f. Gui.
+- Moodle: Anpassung enroll-Plugin f. AD
+- Anbindung Linux-Client
+- ...
