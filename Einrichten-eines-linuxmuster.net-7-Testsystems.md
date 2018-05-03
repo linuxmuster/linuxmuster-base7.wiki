@@ -208,9 +208,9 @@ Es ist also auch möglich den Mailserver auf der Server-Appliance einzurichten.
 # Firewall - Proxy
 - Nach dem Setup gestattet die Firewall nur dem Server ungehinderten Zugriff auf das Internet.
 - Clients können nur über den OPNsense-Webproxy ins Internet. Dieser muss im Clientbetriebssystem an der entsprechenden Stelle eingetragen werden:
-  - Proxyadresse _firewall:3128_
-  - für alle Protokolle (http, https, ftp)
-  - Lokales Netz, _server_, _firewall_ ausnehmen
+  - Proxyadresse (muss mit FQDN eingetragen werden), z. Bsp. _firewall.linuxmuster.lan:3128_.
+  - für alle Protokolle (http, https, ftp).
+  - Lokales Netz und Domäne (z. Bsp. _*.linuxmuster.net_) ausnehmen.
 - Die Client-Browser müssen so konfiguriert sein, dass sie die Firewalleinstellungen des Systems verwenden.
 - Danach müssen sich die Nutzer für den Internetzugriff authentifizieren.
 - Zugriff von außen ist gesperrt. Portweiterleitungsregeln für _ssh_, _https_, _ldaps_, _smtp_ sind angelegt aber nicht aktiviert.
