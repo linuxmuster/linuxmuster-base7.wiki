@@ -53,7 +53,7 @@ Es ist also auch möglich den Mailserver auf der Server-Appliance einzurichten.
 - **Wichtig**: Das Administrator-Passwort, das beim Setup eingegeben werden muss, wird auf allen Appliances als Rootpasswort und außerdem für den Benutzer _global-admin_  gesetzt.
 
 ## Firewall und Proxy-Authentifizierung
-- Der Zugriff auf das OPNsense-Webgui geschieht über die Adresse _https://firewall.<domain>_.
+- Der Zugriff auf das OPNsense-Webgui geschieht z. Bsp. über die Adresse _https://firewall.linuxmuster.lan_ (Domäne ggf. anpassen).
 - Das selbstsignierte Serverzertifikat muss akzeptiert werden.
 - Zugriff von außen ist gesperrt. Portweiterleitungsregeln für _ssh_, _https_, _ldaps_, _smtp_ sind angelegt aber nicht aktiviert.
 - Ebenso eine Regel, die aus dem _LAN_ uneingeschränkten Internetzugriff erlaubt (siehe _Firewall | Regeln | LAN_ im Webgui).
