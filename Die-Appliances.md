@@ -1,5 +1,3 @@
-# Die Appliances
-
 Es stehen Firewall-, Server-, Opsi- und Docker-Appliances zum Download zur Verfügung. Opsi- und  Docker-Appliances sind optional. Die Docker-Appliance dient zur Einrichtung eines Mailservers während des Setups.
 
 Wer wissen will, wie die hier zum Download angebotenen Appliances vorbereitet wurden, kann [hier](https://github.com/linuxmuster/linuxmuster-prepare/blob/master/README.md) nachschauen.
