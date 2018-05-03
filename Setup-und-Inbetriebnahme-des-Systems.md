@@ -89,7 +89,7 @@ legt die üblichen Verdächtigen an. Passwort ist für alle User _LinuxMuster!_.
 ## Domänenbeitritt
 Der Domänenbeitritt kann mit dem User _global-admin_ und dem beim Setup angegebenen Administrator-Passwort durchgeführt werden. Alternativ kann der Benutzer _Administrator_ verwendet werden, dessen Passwort unter _/etc/linuxmuster/.secret/administrator_ gespeichert ist.
 
-## Workstationsimport
+## Geräteimport
 - wird jetzt so aufgerufen:  
   `# linuxmuster-import-devices`
 - Die Workstationsdatei für die Default-School liegt unter _/etc/linuxmuster/sophomorix/default-school/devices.csv_.
