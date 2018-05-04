@@ -52,12 +52,16 @@ Es ist also auch möglich den Mailserver auf der Server-Appliance einzurichten.
 - Die Setupwerte werden unter _/var/lib/linuxmuster/setup.ini_ gesichert.
 - **Wichtig**: Das Administrator-Passwort, das beim Setup eingegeben werden muss, wird auf allen Appliances als Rootpasswort und außerdem für den Benutzer _global-admin_  gesetzt.
 
-## Firewall und Proxy-Authentifizierung
+## Firewall
+
+### Zustand nach dem Setup
 - Der Zugriff auf das OPNsense-Webgui geschieht z. Bsp. über die Adresse _https://firewall.linuxmuster.lan_ (Domäne ggf. anpassen).
 - Das selbstsignierte Serverzertifikat muss akzeptiert werden.
 - Zugriff von außen ist gesperrt. Portweiterleitungsregeln für _ssh_, _https_, _ldaps_, _smtp_ sind angelegt aber nicht aktiviert.
 - Ebenso eine Regel, die aus dem _LAN_ uneingeschränkten Internetzugriff erlaubt (siehe _Firewall | Regeln | LAN_ im Webgui).
 - Ansonsten gestattet die Firewall nur den Servern unbeschränkten Zugriff auf das Internet.
+
+### Proxy-Authentifizierung
 - Clients können nur über den OPNsense-Webproxy ins Internet. Dieser muss im Clientbetriebssystem an der entsprechenden Stelle eingetragen werden:
   - Proxyadresse (muss mit FQDN eingetragen werden), z. Bsp. _firewall.linuxmuster.lan:3128_.
   - Für alle Protokolle (http, https, ftp).
@@ -65,17 +69,40 @@ Es ist also auch möglich den Mailserver auf der Server-Appliance einzurichten.
 - Die Client-Browser müssen so konfiguriert sein, dass sie die Firewalleinstellungen des Systems verwenden.
 - Danach müssen sich die Nutzer für den Internetzugriff authentifizieren, falls man nicht wie unten beschrieben SSO aktiviert.
 - Zusätzliche AD-Gruppen zur Beschränkung des Internet-Zugangs können im Webgui unter _System | Zugang | Server | linuxmuster | Erweiterte Abfrage_ eingetragen werden. Per Default sind alle User in der Gruppe _internet_, die zum Surfen berechtigt.
-- Ab OPNSense 18.1 ist Single Sign-On (SSO) in der Firewall-Appliance vorkonfiguriert. Um es zu aktivieren so vorgehen:
-  - Zunächst in der Webgui unter _System | Zugang | Prüfer_ die Authentifizierung testen. Als Authentifizierungsserver _linuxmuster_ auswählen falls noch nicht ausgewählt.
+
+### Single Sign-On aktivieren
+Ab OPNSense 18.1 ist Single Sign-On (SSO) in der Firewall-Appliance vorkonfiguriert. Um es zu aktivieren so vorgehen:
+- Zunächst im Web-UI unter _System | Zugang | Prüfer_ die Authentifizierung testen. Als Authentifizierungsserver _linuxmuster_ auswählen falls noch nicht ausgewählt.
 ![OPNsense Authentifizierungsprüfer](./web-proxy-auth-test.png)
   Danach einfach einen gültigen Benutzernamen mit Passwort eingeben und _Test_ betätigen.
-  - Ist der Test erfolgreich kann im nächsten Schritt SSO eingerichtet werden.
-  - Dazu unter _Dienste | Web-Proxy | Single Sign-On_ rechts oben den Reiter _Kerberos Authentication_ auswählen.
-  - Weiter unten auf der Seite im Bereich _Key Table Creation_ im Feld _AD admin login_ den User _global-admin_ eintragen. Darunter das Admin-Passwort eingeben, das beim Setup vergeben wurde.
-  - Die Schaltfläche _Create Key Table_ bindet den Web-Proxy an das Samba-AD an.
+- Ist der Test erfolgreich kann im nächsten Schritt SSO eingerichtet werden.
+- Dazu unter _Dienste | Web-Proxy | Single Sign-On_ rechts oben den Reiter _Kerberos Authentication_ auswählen.
+- Weiter unten auf der Seite im Bereich _Key Table Creation_ im Feld _AD admin login_ den User _global-admin_ eintragen. Darunter das Admin-Passwort eingeben, das beim Setup vergeben wurde.
+- Die Schaltfläche _Create Key Table_ bindet den Web-Proxy an das Samba-AD an.
   ![OPNsense SSO](./web-proxy-sso.png)
-  - Ob SSO funktioniert kann man danach mit gültigen Accountdaten über die Schaltfläche _Test Kerberos login_ prüfen.
-  - Nach erfolgreichem Test können die Benutzer nach erfolgter Domänenanmeldung am Client ohne weitere Authentifizierung surfen.
+- Ob SSO funktioniert kann man danach mit gültigen Accountdaten über die Schaltfläche _Test Kerberos login_ prüfen.
+- Nach erfolgreichem Test können die Benutzer nach erfolgter Domänenanmeldung am Client ohne weitere Authentifizierung surfen.
+
+### Single Sign-On bei OPNsense 17.x nachrüsten
+- Zunächst ist die Firewall auf den aktuellen Versionsstand 18.1.x zu bringen:
+  - im Web-UI unter _System | Firmware | Aktualisierungen_, oder
+  - auf der Konsole im Menü Option 12 _Upgrade from console_ wählen.
+- Nach dem fälligen Reboot muss der Server ins Firewall-DNS eingetragen werden, damit Servername- und IP vom Squid-SSO-Dienst aufgelöst werden können.
+  - Unter _Dienste | Unbound DNS | Überbrückung_ müssen eine _Host-_ und eine _Domänenüberschreibung_ eingerichtet werden.
+    - Host-Überschreibung für den Server (Beispiel, Typ muss immer _A_ sein, Beschreibungen wahlfrei):
+      - Host: _server_
+      - Domain: _linuxmuster.lan_
+      - Typ: _A_
+      - Wert: _10.0.0.1_
+      - Beschreibung: Server
+    - Domänenüberschreibung für das Lan:
+      - Domain: _linuxmuster.lan_
+      - IP: _10.0.0.1_
+      - Beschreibung: linuxmuster.lan
+    - Damit ist die Firewall in der Lage Hostnamen im Lan aufzulösen, was eine Voraussetzung für SSO ist.
+- Im nächsten Schritt muss das SSO-Plugin installiert werden:
+  - Unter _System | Firmware | Plugins_ den Eintrag **os-web-proxy-sso** suchen und durch Betätigen des _+_-Symbols installieren.
+- Danach wie im Abschnitt [Single Sign-On aktivieren](#single-sign-on-aktivieren) beschrieben vorgehen.
 
 ## Serverzertifikate
 Das Setup erzeugt eine CA und mit deren Root-Zertifikat selbstsignierte Serverzertifikate für Server und Firewall. Das Root-Zertifikat ist unter _/etc/linuxmuster/ssl/cacert.crt_ abgelegt und kann auf den Clients importiert werden.  
@@ -84,7 +111,7 @@ Der CA-Root-Key liegt unter _/etc/linuxmuster/ssl/cakey.pem_ und ist mit einem P
 ## Testuser anlegen
 Das Skript  
 `/usr/share/linuxmuster/examples/create-testusers.py`  
-legt die üblichen Verdächtigen an. Passwort ist für alle User _LinuxMuster!_.
+legt die üblichen Verdächtigen an. Passwort ist für alle Testuser das beim Setup gesetzte Adminpasswort.
 
 ## Domänenbeitritt
 Der Domänenbeitritt kann mit dem User _global-admin_ und dem beim Setup angegebenen Administrator-Passwort durchgeführt werden. Alternativ kann der Benutzer _Administrator_ verwendet werden, dessen Passwort unter _/etc/linuxmuster/.secret/administrator_ gespeichert ist.
