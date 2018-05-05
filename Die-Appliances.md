@@ -51,7 +51,7 @@ default-school | /dev/vg_srv/default-school | /srv/samba/schools/default-school 
 - ssh-Rootlogin aktiviert
 - lmn7-Repo eingerichtet
 - linuxmuster-base7 mit Abhängigkeiten vorinstalliert
-- Download: [lmn7-server-20180505.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-server-20180505.ova), 1,7G, MD5: a40b090b34e82478a395a17846b5911d
+- Download: [lmn7-server-20180505.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-server-20180505.ova), 1,8G, MD5: a40b090b34e82478a395a17846b5911d
 
 ## Opsi
 Release 20180406
@@ -96,4 +96,4 @@ Release 20180505
 - lmn7-Repo eingerichtet
 - docker & docker-compose installiert
 - nginx-proxy installiert
-- Download: [lmn7-docker-20180505.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-docker-20180505.ova), 927M, MD5: 17108a52043b854e97f0419729415be4
+- Download: [lmn7-docker-20180505.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-docker-20180505.ova), 926M, MD5: 17108a52043b854e97f0419729415be4
