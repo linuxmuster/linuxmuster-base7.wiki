@@ -3,8 +3,8 @@ Es stehen Firewall-, Server-, Opsi- und Docker-Appliances zum Download zur Verf�
 Wer wissen will, wie die hier zum Download angebotenen Appliances vorbereitet wurden, kann [hier](https://github.com/linuxmuster/linuxmuster-prepare/blob/master/README.md) nachschauen.
 
 ## Firewall
-Release 20180503
-- OPNsense 18.1.6
+Release 20181109
+- OPNsense 18.7.7
 - mit Plugin web-proxy-sso
 - Lizenz: OPNsense BSD 2-Clause "Simplified" or "FreeBSD" license
 - Website: https://opnsense.org
@@ -16,7 +16,7 @@ Release 20180503
 - Netzwerkkarte 3: OPT1, unkonfiguriert
 - Root-Passwort: Muster!
 - SSH-Zugriff mit Passwort & Key ist aktiviert
-- Download: [lmn7-opnsense-20180503.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-opnsense-20180503.ova), 1,3G, MD5: 1ef0d17f496e6d4f8d83f3b9bbba89f5
+- Download: [lmn7-opnsense-20181109.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-opnsense-20181109.ova), 1,3G, MD5: 4b247b2d796c37a436080a9e087172cc
 
 Nach dem Import muss ggf. die Zuordnung der Netzwerkkarten angepasst werden:
 - Netzwerkkarte 1: Hostonly oder Netzwerkbr체cke auf internes Interface
@@ -24,7 +24,7 @@ Nach dem Import muss ggf. die Zuordnung der Netzwerkkarten angepasst werden:
 - Netzwerkkarte 3: Optional f체r WLAN/G채stenetz, Hostonly oder Netzwerkbr체cke auf internes Interface
 
 ## Server
-Release 20180505
+Release 20181109
 - Ubuntu Server 18.04, deutsch, ohne Tottasten
 - Lizenz: FOSS, siehe https://www.ubuntu.com/legal/terms-and-policies/intellectual-property-policy
 - Website: https://www.ubuntu.com/server
@@ -51,10 +51,10 @@ default-school | /dev/vg_srv/default-school | /srv/samba/schools/default-school 
 - ssh-Rootlogin aktiviert
 - lmn7-Repo eingerichtet
 - linuxmuster-base7 mit Abh채ngigkeiten vorinstalliert
-- Download: [lmn7-server-20180505.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-server-20180505.ova), 1,8G, MD5: a40b090b34e82478a395a17846b5911d
+- Download: [lmn7-server-20181109.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-server-20181109.ova), 1,4G, MD5: 5f3ef62b680011f43c91172594227974
 
 ## Opsi
-Release 20180406
+Release 20181109
 - Ubuntu Server 16.04 LTS, deutsch, ohne Tottasten
 - Lizenz Ubuntu: FOSS, siehe https://www.ubuntu.com/legal/terms-and-policies/intellectual-property-policy
 - Website Ubuntu: https://www.ubuntu.com/server
@@ -74,10 +74,10 @@ Release 20180406
 - ssh-Rootlogin aktiviert
 - lmn7-Repo eingerichtet
 - linuxmuster-opsi mit Abh채ngigkeiten vorinstalliert
-- Download: [lmn7-opsi-20180406.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-opsi-20180406.ova), 1.9G, MD5: 1f7847fe6198d3baecf86f1f01ec1140
+- Download: [lmn7-opsi-20181109.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-opsi-20181109.ova), 1.1G, MD5: ef6ba9ad95e4c31dbb082255bbbed36a
 
 ## Dockerhost
-Release 20180505
+Release 20181109
 - Ubuntu Server 18.04, deutsch, ohne Tottasten
 - Lizenz: FOSS, siehe https://www.ubuntu.com/legal/terms-and-policies/intellectual-property-policy
 - Website: https://www.ubuntu.com/server
@@ -96,4 +96,4 @@ Release 20180505
 - lmn7-Repo eingerichtet
 - docker & docker-compose installiert
 - nginx-proxy installiert
-- Download: [lmn7-docker-20180505.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-docker-20180505.ova), 926M, MD5: 17108a52043b854e97f0419729415be4
+- Download: [lmn7-docker-20181109.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-docker-20181109.ova), 1,9G, MD5: e68fc5db0d39064c209ccc00a238e0c9
