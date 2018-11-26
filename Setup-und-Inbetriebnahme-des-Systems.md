@@ -71,10 +71,12 @@ Es ist also auch möglich den Mailserver auf der Server-Appliance einzurichten.
 - Zusätzliche AD-Gruppen zur Beschränkung des Internet-Zugangs können im Webgui unter _System | Zugang | Server | linuxmuster | Erweiterte Abfrage_ eingetragen werden. Per Default sind alle User in der Gruppe _internet_, die zum Surfen berechtigt.
 
 ### Single Sign-On aktivieren
-Ab OPNSense 18.1 ist Single Sign-On (SSO) in der Firewall-Appliance vorkonfiguriert. Um es zu aktivieren so vorgehen:
-- Zunächst im Web-UI unter _System | Zugang | Prüfer_ die Authentifizierung testen. Als Authentifizierungsserver _linuxmuster_ auswählen falls noch nicht ausgewählt.
+Ab OPNsense 18.1 ist Single Sign-On (SSO) in der Firewall-Appliance vorkonfiguriert. Um es zu aktivieren so vorgehen:
+- Im ersten Schritt muss im OPNsense-Webinterface unter _Dienste | Unbound DNS | Überbrückung_ der DNS-Dienst neu gestartet werden. Dazu einfach rechts oben die Aktualisierungsschaltfläche betätigen.
+![OPNsense Authentifizierungsprüfer](./web-proxy-reload-dns.png)
+- Danach unter _System | Zugang | Prüfer_ die Authentifizierung testen. Als Authentifizierungsserver _linuxmuster_ auswählen falls noch nicht ausgewählt.
 ![OPNsense Authentifizierungsprüfer](./web-proxy-auth-test.png)
-  Danach einfach einen gültigen Benutzernamen mit Passwort eingeben und _Test_ betätigen.
+  Geben Sie einfach einen gültigen Benutzernamen mit Passwort ein und betätigen Sie _Test_.
 - Ist der Test erfolgreich kann im nächsten Schritt SSO eingerichtet werden.
 - Dazu unter _Dienste | Web-Proxy | Single Sign-On_ rechts oben den Reiter _Kerberos Authentication_ auswählen.
 - Weiter unten auf der Seite im Bereich _Key Table Creation_ im Feld _AD admin login_ den User _global-admin_ eintragen. Darunter das Admin-Passwort eingeben, das beim Setup vergeben wurde.
