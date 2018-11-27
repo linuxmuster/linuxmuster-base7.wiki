@@ -72,20 +72,22 @@ Es ist also auch möglich den Mailserver auf der Server-Appliance einzurichten.
 
 ### Single Sign-On aktivieren
 Ab OPNsense 18.1 ist Single Sign-On (SSO) in der Firewall-Appliance vorkonfiguriert. Um es zu aktivieren so vorgehen:
-- Im ersten Schritt muss im OPNsense-Webinterface unter _Dienste | Unbound DNS | Überbrückung_ der DNS-Dienst neu gestartet werden. Dazu einfach rechts oben die Aktualisierungsschaltfläche betätigen.
+- Im ersten Schritt muss im OPNsense-Webinterface unter _Dienste | Unbound DNS | Überbrückung_ der DNS-Dienst aktualisiert werden. Dazu einfach rechts oben die Aktualisierungsschaltfläche betätigen.
 ![OPNsense Authentifizierungsprüfer](./web-proxy-reload-dns.png)
 - Danach unter _System | Zugang | Prüfer_ die Authentifizierung testen. Als Authentifizierungsserver _linuxmuster_ auswählen falls noch nicht ausgewählt.
 ![OPNsense Authentifizierungsprüfer](./web-proxy-auth-test.png)
   Geben Sie einfach einen gültigen Benutzernamen mit Passwort ein und betätigen Sie _Test_.
-- Ist der Test erfolgreich kann im nächsten Schritt SSO eingerichtet werden.
-- Dazu unter _Dienste | Web-Proxy | Single Sign-On_ rechts oben den Reiter _Kerberos Authentication_ auswählen.
+- Ist der Test erfolgreich kann für den Web-Proxy SSO eingerichtet werden.
+- Dazu zunächst unter _Dienste | Web-Proxy | Verwaltung_ sicherstellen, dass der Proxy-Dienst läuft:
+![OPNsense SSO](./web-proxy-verwaltung.png)
+- Anschließend unter _Dienste | Web-Proxy | Single Sign-On_ rechts oben den Reiter _Kerberos Authentication_ auswählen.
 - Weiter unten auf der Seite im Bereich _Key Table Creation_ im Feld _AD admin login_ den User _global-admin_ eintragen. Darunter das Admin-Passwort eingeben, das beim Setup vergeben wurde.
 - Die Schaltfläche _Create Key Table_ bindet den Web-Proxy an das Samba-AD an.
-  ![OPNsense SSO](./web-proxy-sso.png)
+![OPNsense SSO](./web-proxy-sso.png)
 - Ob SSO funktioniert kann man danach mit gültigen Accountdaten über die Schaltfläche _Test Kerberos login_ prüfen.
 - Nach erfolgreichem Test können die Benutzer nach erfolgter Domänenanmeldung am Client ohne weitere Authentifizierung surfen.
 
-### Single Sign-On bei OPNsense 17.x nachrüsten
+### Single Sign-On bei OPNsense 17.x nachrüsten (obsolet)
 - Zunächst ist die Firewall auf den aktuellen Versionsstand 18.1.x zu bringen:
   - im Web-UI unter _System | Firmware | Aktualisierungen_, oder
   - auf der Konsole im Menü Option 12 _Upgrade from console_ wählen.
