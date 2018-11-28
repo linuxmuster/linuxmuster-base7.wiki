@@ -57,9 +57,12 @@ Es ist also auch möglich den Mailserver auf der Server-Appliance einzurichten.
 ### Zustand nach dem Setup
 - Der Zugriff auf das OPNsense-Webgui geschieht z. Bsp. über die Adresse _https://firewall.linuxmuster.lan_ (Domäne ggf. anpassen).
 - Das selbstsignierte Serverzertifikat muss akzeptiert werden.
-- Zugriff von außen ist gesperrt. Portweiterleitungsregeln für _ssh_, _https_, _ldaps_, _smtp_ sind angelegt aber nicht aktiviert.
-- Ebenso eine Regel, die aus dem _LAN_ uneingeschränkten Internetzugriff erlaubt (siehe _Firewall | Regeln | LAN_ im Webgui).
-- Ansonsten gestattet die Firewall nur den Servern unbeschränkten Zugriff auf das Internet.
+- Zugriff von außen ist gesperrt. Portweiterleitungsregeln unter _Firewall NAT_ für _ssh_, _https_, _ldaps_, _smtp_ sind angelegt aber nicht aktiviert.
+![OPNsense Authentifizierungsprüfer](./firewall-nat.png)
+- Ebenso eine nicht aktive Regel _Allow entire LAN_ unter _Firewall | Regeln | LAN_, die aus dem _LAN_ uneingeschränkten Internetzugriff erlaubt.
+![OPNsense Authentifizierungsprüfer](./firewall-regeln-lan.png)
+- Darüberhinaus ist eine _NoProxy_-Gruppe angelegt, die die ersten zehn IP-Adressen des LAN-Netzwerks und diejenigen der Server enthält. Für diese Gruppe ist eine aktive Regel vorhanden, die unbeschränkten Zugriff auf das Internet erlaubt. Eine IP-Adresse aus diesem Pool kann z.B. für einen Admin-PC verwendet werden, um die erste Einrichtung nach dem Setup durchführen zu können.
+![OPNsense Authentifizierungsprüfer](./firewall-edit-alias.png)
 
 ### Proxy-Authentifizierung
 - Clients können nur über den OPNsense-Webproxy ins Internet. Dieser muss im Clientbetriebssystem an der entsprechenden Stelle eingetragen werden:
