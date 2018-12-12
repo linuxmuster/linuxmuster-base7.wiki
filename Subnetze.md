@@ -23,7 +23,8 @@ Subnetze werden in _/etc/linuxmuster/subnets.csv_ definiert, wobei die Syntax ge
 ### Subnetze importieren
 
 - Die geänderte Subnetz-Konfiguration wird mit dem Befehl `linuxmuster-import-subnets` übernommen.
-- Das Skript richtet statische Routen in die Subnetze über die definierten Gateway-Adressen auf Server-, Firewall-, Opsi- und Docker-VMs ein. Firewall-Beispiel:
+- Dabei werden die Subnetze in die DHCP-Server-Konfiguration eingetragen.
+- Außerdem richtet das Skript statische Routen in die Subnetze über die definierten Gateway-Adressen auf Server-, Firewall-, Opsi- und Docker-VMs ein. Firewall-Beispiel:
 ![OPNsense Statische Routen](./firewall-static-routes.png)
 - Auf der Firewall werden zusätzlich ausgehende NAT-Regeln für jedes Subnetz angelegt
 ![OPNsense Outbound NAT](./firewall-outbound-nat.png)
