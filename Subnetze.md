@@ -40,5 +40,3 @@ Konfigurationsschritte auf dem Layer-3-Switch:
 - Access Listen definieren (Zugriffe in Subnetze werden unterbunden mit Ausnahme des Servernetzes, das aus allen Subnetzen heraus erreicht werden muss)
 
 Vgl. [Konfiguration des L3-Switches](http://docs.linuxmuster.net/de/latest/systemadministration/network/subnetting-basics/switch-configuration.html?highlight=subnetz)
-
--

@@ -24,4 +24,4 @@
 - [Das Servernetz](Subnetze#Das-Servernetz)
 - [Weitere Subnetze definieren](Subnetze#Weitere-Subnetze-definieren)
 - [Subnetze importieren](Subnetze#Subnetze-importieren)
-- [VLANs auf dem Switch einrichten](Subnetze#VLANs-auf-dem-Switch-einrichten)
+- [VLANs auf dem Layer-3-Switch einrichten](Subnetze#VLANs-auf-dem-Layer-3-Switch-einrichten)
