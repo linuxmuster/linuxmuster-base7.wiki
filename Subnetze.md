@@ -30,4 +30,15 @@ Subnetze werden in _/etc/linuxmuster/subnets.csv_ definiert, wobei die Syntax ge
 - und das LAN-Gateway angepasst.
 ![OPNsense Gateways](./firewall-gateways.png)
 
-### VLANs auf dem Switch einrichten
+### VLANs auf dem Layer-3-Switch einrichten
+
+Konfigurationsschritte auf dem Layer-3-Switch:
+- VLANs für jedes Subnetz definieren
+- VLANs Ports zuordnen
+- DHCP-Relaying einrichten (damit DHCP-Broadcasts in alle Subnetze geroutet werden)
+- UDP-Relaying einrichten (damit WOL über Subnetzgrenzen hinweg funktionier)
+- Access Listen definieren (Zugriffe in Subnetze werden unterbunden mit Ausnahme des Servernetzes, das aus allen Subnetzen heraus erreicht werden muss)
+
+Vgl. [Konfiguration des L3-Switches](http://docs.linuxmuster.net/de/latest/systemadministration/network/subnetting-basics/switch-configuration.html?highlight=subnetz)
+
+-

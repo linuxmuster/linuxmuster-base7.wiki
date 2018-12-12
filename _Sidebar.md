@@ -21,3 +21,7 @@
 - [Geräteimport](Setup-und-Inbetriebnahme-des-Systems#geräteimport)
 - [LDAP-Bind](Setup-und-Inbetriebnahme-des-Systems#ldap-bind)
 # [Subnetz-Konfiguration](Subnetze)
+- [Das Servernetz](Subnetze#Das-Servernetz)
+- [Weitere Subnetze definieren](Subnetze#Weitere-Subnetze-definieren)
+- [Subnetze importieren](Subnetze#Subnetze-importieren)
+- [VLANs auf dem Switch einrichten](Subnetze#VLANs-auf-dem-Switch-einrichten)
