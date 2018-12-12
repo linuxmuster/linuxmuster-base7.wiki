@@ -19,7 +19,29 @@ Nach dem Import muss ggf. die Zuordnung der Netzwerkkarte angepasst werden:
 
 ## Server/Opsi/Docker
 - Nach dem ersten Start als _root_ einloggen mit Passwort _Muster!_.
-- Zunächst muss die Appliance mit dem Skript _linuxmuster-prepare_ für das Setup vorbereitet werden. Netzwerkadressen und Domänenname werden damit gesetzt:
+- Zunächst muss kontrolliert werden, ob das Netzwerkinterface richtig erkannt wurde.  
+  `# ip -4 -br -a addr show | grep -v ^lo`  
+  gibt einen Überblick über alle gefundenen Interfaces. Hat das Interface keine IP-Adresse, muss die Netzwerkkonfigurationsdatei angepasst werden:
+  - Server & Docker:
+    - Interface-Name in  `/etc/netplan/01-netcfg.yaml` anpassen (z. Bsp. _ens33_)  
+      ```
+      network:  
+        ethernets:  
+          ens33:  
+            ...
+      ```
+    - Änderungen übernehmen:  
+      `# netplan apply`
+  - Opsi:
+    - Interface-Name in  `/etc/network/interfaces` anpassen (z. Bsp. _ens33_)  
+      ```
+      auto ens33  
+      iface ens33 inet static  
+        ...
+      ```
+    - Änderungen übernehmen:  
+      `# ifup ens33`
+- Danach muss die Appliance mit dem Skript _linuxmuster-prepare_ für das Setup vorbereitet werden. Netzwerkadressen und Domänenname werden damit gesetzt:
   - Eine eigene IP-/Netzwerkonfiguration übergibt man mit dem Parameter `-n`:  
     `linuxmuster-prepare -s -u -n 192.168.0.1/16` oder  
     `linuxmuster-prepare -s -u -n 192.168.0.1/255.255.0.0`  
