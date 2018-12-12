@@ -58,11 +58,11 @@ Es ist also auch möglich den Mailserver auf der Server-Appliance einzurichten.
 - Der Zugriff auf das OPNsense-Webgui geschieht z. Bsp. über die Adresse _https://firewall.linuxmuster.lan_ (Domäne ggf. anpassen).
 - Das selbstsignierte Serverzertifikat muss akzeptiert werden.
 - Zugriff von außen ist gesperrt. Portweiterleitungsregeln unter _Firewall NAT_ für _ssh_, _https_, _ldaps_, _smtp_ sind angelegt aber nicht aktiviert.
-![OPNsense Authentifizierungsprüfer](./firewall-nat.png)
+![OPNsense NAT](./firewall-nat.png)
 - Ebenso eine nicht aktive Regel _Allow entire LAN_ unter _Firewall | Regeln | LAN_, die aus dem _LAN_ uneingeschränkten Internetzugriff erlaubt.
-![OPNsense Authentifizierungsprüfer](./firewall-regeln-lan.png)
+![OPNsense Regeln LAN](./firewall-regeln-lan.png)
 - Darüberhinaus ist eine _NoProxy_-Gruppe angelegt, die die ersten zehn IP-Adressen des LAN-Netzwerks und diejenigen der Server enthält. Für diese Gruppe ist eine aktive Regel vorhanden, die unbeschränkten Zugriff auf das Internet erlaubt. Eine IP-Adresse aus diesem Pool kann z.B. für einen Admin-PC verwendet werden, um die erste Einrichtung nach dem Setup durchführen zu können.
-![OPNsense Authentifizierungsprüfer](./firewall-edit-alias.png)
+![OPNsense Edit Alias](./firewall-edit-alias.png)
 
 ### Proxy-Authentifizierung
 - Clients können nur über den OPNsense-Webproxy ins Internet. Dieser muss im Clientbetriebssystem an der entsprechenden Stelle eingetragen werden:
@@ -76,17 +76,17 @@ Es ist also auch möglich den Mailserver auf der Server-Appliance einzurichten.
 ### Single Sign-On aktivieren
 Ab OPNsense 18.1 ist Single Sign-On (SSO) in der Firewall-Appliance vorkonfiguriert. Um es zu aktivieren so vorgehen:
 - Im ersten Schritt muss im OPNsense-Webinterface unter _Dienste | Unbound DNS | Überbrückung_ der DNS-Dienst aktualisiert werden. Dazu einfach rechts oben die Aktualisierungsschaltfläche betätigen.
-![OPNsense Authentifizierungsprüfer](./web-proxy-reload-dns.png)
+![OPNsense Proxy Reload DNS](./web-proxy-reload-dns.png)
 - Danach unter _System | Zugang | Prüfer_ die Authentifizierung testen. Als Authentifizierungsserver _linuxmuster_ auswählen falls noch nicht ausgewählt.
 ![OPNsense Authentifizierungsprüfer](./web-proxy-auth-test.png)
   Geben Sie einfach einen gültigen Benutzernamen mit Passwort ein und betätigen Sie _Test_.
 - Ist der Test erfolgreich kann für den Web-Proxy SSO eingerichtet werden.
 - Dazu zunächst unter _Dienste | Web-Proxy | Verwaltung_ sicherstellen, dass der Proxy-Dienst läuft:
-![OPNsense SSO](./web-proxy-verwaltung.png)
+![OPNsense Proxy-Verwaltung](./web-proxy-verwaltung.png)
 - Anschließend unter _Dienste | Web-Proxy | Single Sign-On_ rechts oben den Reiter _Kerberos Authentication_ auswählen.
 - Weiter unten auf der Seite im Bereich _Key Table Creation_ im Feld _AD admin login_ den User _global-admin_ eintragen. Darunter das Admin-Passwort eingeben, das beim Setup vergeben wurde.
 - Die Schaltfläche _Create Key Table_ bindet den Web-Proxy an das Samba-AD an.
-![OPNsense SSO](./web-proxy-sso.png)
+![OPNsense Proxy-SSO](./web-proxy-sso.png)
 - Ob SSO funktioniert kann man danach mit gültigen Accountdaten über die Schaltfläche _Test Kerberos login_ prüfen.
 - Nach erfolgreichem Test können die Benutzer nach erfolgter Domänenanmeldung am Client ohne weitere Authentifizierung surfen.
 
