@@ -17,6 +17,7 @@ Subnetze werden in _/etc/linuxmuster/subnets.csv_ definiert, wobei die Syntax ge
 - Weitere Subnetze ergänzt man nach dem Setup einfach in der Datei _/etc/linuxmuster/subnets.csv_, zum Beispiel:  
   `10.0.100.0/24;10.100.0.254;10.0.100.201;10.0.100.250`  
 - Im zweiten Feld der Zeile steht die IP-Adresse des Subnetz-Gateways, die auf dem Layer-3-Switch für das entsprechende VLAN-Interface konfiguriert werden muss (s.u.).
+- Optional können im dritten und vierten Feld Anfangs- und Endadressen für eine freie DHPC-Range angegeben werden.
 - Wichtig ist darüberhinaus, dass auf dem Switch für das Servernetz ebenfalls ein VLAN-Interface mit einer IP-Adresse aus dem Subnetz (z.B. 10.0.0.253) als Gateway eingerichtet werden muss.
 - Diese IP muss anstatt der Firewall-IP als Router-IP in die Servernetz-Zeile in _subnets.csv_ eingetragen werden.
 
