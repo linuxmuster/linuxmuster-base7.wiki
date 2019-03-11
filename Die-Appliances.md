@@ -16,7 +16,7 @@ Release 20190227
 - Netzwerkkarte 3: OPT1, unkonfiguriert
 - Root-Passwort: Muster!
 - SSH-Zugriff mit Passwort & Key ist aktiviert
-- Download: [lmn7-opnsense-20190227.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-opnsense-20190227.ova), 1,3G, SHA: 6853303fabde3c463cfc250aebad418dba5eb43e
+- Download: [lmn7-opnsense-20190227.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-opnsense-20190227.ova), 1.3G, SHA: 6853303fabde3c463cfc250aebad418dba5eb43e
 
 Nach dem Import muss ggf. die Zuordnung der Netzwerkkarten angepasst werden:
 - Netzwerkkarte 1: Hostonly oder Netzwerkbrücke auf internes Interface
@@ -51,11 +51,12 @@ default-school | /dev/vg_srv/default-school | /srv/samba/schools/default-school 
 - ssh-Rootlogin aktiviert
 - lmn7-Repo eingerichtet
 - linuxmuster-base7 mit Abhängigkeiten vorinstalliert
-- Download: [lmn7-server-20190226.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-server-20190226.ova), 1,9G, SHA: 3bc0df9a2fa1cff5658322e1fd31f6a4a04f3fc4
+- Download: [lmn7-server-20190226.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-server-20190226.ova), 1.9G, SHA: 3bc0df9a2fa1cff5658322e1fd31f6a4a04f3fc4
 
 ## Opsi
-Release 20181109
-- Ubuntu Server 16.04 LTS, deutsch, ohne Tottasten
+Release 20190311
+- Ubuntu Server 18.04.2 LTS, deutsch, ohne Tottasten
+- opsi 4.1
 - Lizenz Ubuntu: FOSS, siehe https://www.ubuntu.com/legal/terms-and-policies/intellectual-property-policy
 - Website Ubuntu: https://www.ubuntu.com/server
 - Lizenz opsi: AGPLv3, siehe https://uib.de/de/opsi/opsi-lizenz-und-copyright/
@@ -74,7 +75,7 @@ Release 20181109
 - ssh-Rootlogin aktiviert
 - lmn7-Repo eingerichtet
 - linuxmuster-opsi mit Abhängigkeiten vorinstalliert
-- Download: [lmn7-opsi-20181109.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-opsi-20181109.ova), 1.1G, MD5: ef6ba9ad95e4c31dbb082255bbbed36a
+- Download: [lmn7-opsi-20190311.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-opsi-20190311.ova), 1.6G, SHA: 6159d7cf369e4aca43beb43778ba796020be0cfa
 
 ## Dockerhost
 Release 20181109
@@ -96,4 +97,4 @@ Release 20181109
 - lmn7-Repo eingerichtet
 - docker & docker-compose installiert
 - nginx-proxy installiert
-- Download: [lmn7-docker-20181109.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-docker-20181109.ova), 1,9G, MD5: e68fc5db0d39064c209ccc00a238e0c9
+- Download: [lmn7-docker-20181109.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-docker-20181109.ova), 1.9G, MD5: e68fc5db0d39064c209ccc00a238e0c9
