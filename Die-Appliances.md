@@ -3,8 +3,8 @@ Es stehen Firewall-, Server-, Opsi- und Docker-Appliances zum Download zur Verf�
 Wer wissen will, wie die hier zum Download angebotenen Appliances vorbereitet wurden, kann [hier](https://github.com/linuxmuster/linuxmuster-prepare/blob/master/README.md) nachschauen.
 
 ## Firewall
-Release 20181109
-- OPNsense 18.7.7
+Release 20190227
+- OPNsense 18.7.10
 - mit Plugin web-proxy-sso
 - Lizenz: OPNsense BSD 2-Clause "Simplified" or "FreeBSD" license
 - Website: https://opnsense.org
@@ -16,7 +16,7 @@ Release 20181109
 - Netzwerkkarte 3: OPT1, unkonfiguriert
 - Root-Passwort: Muster!
 - SSH-Zugriff mit Passwort & Key ist aktiviert
-- Download: [lmn7-opnsense-20181109.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-opnsense-20181109.ova), 1,3G, MD5: 4b247b2d796c37a436080a9e087172cc
+- Download: [lmn7-opnsense-20190227.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-opnsense-20190227.ova), 1,3G, SHA: 6853303fabde3c463cfc250aebad418dba5eb43e
 
 Nach dem Import muss ggf. die Zuordnung der Netzwerkkarten angepasst werden:
 - Netzwerkkarte 1: Hostonly oder Netzwerkbr체cke auf internes Interface
@@ -24,8 +24,8 @@ Nach dem Import muss ggf. die Zuordnung der Netzwerkkarten angepasst werden:
 - Netzwerkkarte 3: Optional f체r WLAN/G채stenetz, Hostonly oder Netzwerkbr체cke auf internes Interface
 
 ## Server
-Release 20181109
-- Ubuntu Server 18.04, deutsch, ohne Tottasten
+Release 20190226
+- Ubuntu Server 18.04.2, deutsch, ohne Tottasten
 - Lizenz: FOSS, siehe https://www.ubuntu.com/legal/terms-and-policies/intellectual-property-policy
 - Website: https://www.ubuntu.com/server
 - 4GB RAM
@@ -51,7 +51,7 @@ default-school | /dev/vg_srv/default-school | /srv/samba/schools/default-school 
 - ssh-Rootlogin aktiviert
 - lmn7-Repo eingerichtet
 - linuxmuster-base7 mit Abh채ngigkeiten vorinstalliert
-- Download: [lmn7-server-20181109.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-server-20181109.ova), 1,4G, MD5: 5f3ef62b680011f43c91172594227974
+- Download: [lmn7-server-20190226.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-server-20190226.ova), 1,9G, SHA: 3bc0df9a2fa1cff5658322e1fd31f6a4a04f3fc4
 
 ## Opsi
 Release 20181109
