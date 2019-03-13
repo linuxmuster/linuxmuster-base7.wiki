@@ -24,7 +24,7 @@ Nach dem Import muss ggf. die Zuordnung der Netzwerkkarten angepasst werden:
 - Netzwerkkarte 3: Optional für WLAN/Gästenetz, Hostonly oder Netzwerkbrücke auf internes Interface
 
 ## Server
-Release 20190226
+Release 20190312
 - Ubuntu Server 18.04.2, deutsch, ohne Tottasten
 - Lizenz: FOSS, siehe https://www.ubuntu.com/legal/terms-and-policies/intellectual-property-policy
 - Website: https://www.ubuntu.com/server
@@ -51,10 +51,10 @@ default-school | /dev/vg_srv/default-school | /srv/samba/schools/default-school 
 - ssh-Rootlogin aktiviert
 - lmn7-Repo eingerichtet
 - linuxmuster-base7 mit Abhängigkeiten vorinstalliert
-- Download: [lmn7-server-20190226.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-server-20190226.ova), 1.9G, SHA: 3bc0df9a2fa1cff5658322e1fd31f6a4a04f3fc4
+- Download: [lmn7-server-20190312.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-server-20190312.ova), 1.8G, SHA: c45c6a00067546b475494c23df03121d6ec59a9d
 
 ## Opsi
-Release 20190311
+Release 20190312
 - Ubuntu Server 18.04.2 LTS, deutsch, ohne Tottasten
 - opsi 4.1
 - Lizenz Ubuntu: FOSS, siehe https://www.ubuntu.com/legal/terms-and-policies/intellectual-property-policy
@@ -75,11 +75,11 @@ Release 20190311
 - ssh-Rootlogin aktiviert
 - lmn7-Repo eingerichtet
 - linuxmuster-opsi mit Abhängigkeiten vorinstalliert
-- Download: [lmn7-opsi-20190311.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-opsi-20190311.ova), 1.6G, SHA: 6159d7cf369e4aca43beb43778ba796020be0cfa
+- Download: [lmn7-opsi-20190312.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-opsi-20190312.ova), 1.8G, SHA: 5bc4fadcbd76f967b6763a39d06f7f9ae5709d40
 
 ## Dockerhost
-Release 20181109
-- Ubuntu Server 18.04, deutsch, ohne Tottasten
+Release 20190312
+- Ubuntu Server 18.04.2, deutsch, ohne Tottasten
 - Lizenz: FOSS, siehe https://www.ubuntu.com/legal/terms-and-policies/intellectual-property-policy
 - Website: https://www.ubuntu.com/server
 - 4GB RAM
@@ -97,4 +97,4 @@ Release 20181109
 - lmn7-Repo eingerichtet
 - docker & docker-compose installiert
 - nginx-proxy installiert
-- Download: [lmn7-docker-20181109.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-docker-20181109.ova), 1.9G, MD5: e68fc5db0d39064c209ccc00a238e0c9
+- Download: [lmn7-docker-20190312.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-docker-20190312.ova), 1.2G, SHA: ce036a8e817d6e186188de84680250039f116756
