@@ -19,7 +19,7 @@ Nach dem Import muss ggf. die Zuordnung der Netzwerkkarte angepasst werden:
 
 ## Server/Opsi/Docker
 - Nach dem ersten Start als _root_ einloggen mit Passwort _Muster!_.
-- Zunächst muss kontrolliert werden, ob das Netzwerkinterface richtig erkannt wurde.  
+- Falls die Appliance keine Netzwerkverbindung hat, muss kontrolliert werden, ob das Netzwerkinterface richtig erkannt wurde.  
   `# ip -4 -br -a addr show | grep -v ^lo`  
   gibt einen Überblick über alle gefundenen Interfaces. Hat das Interface keine IP-Adresse, muss die Netzwerkkonfiguration angepasst werden:
   - Interface-Name in `/etc/netplan/01-netcfg.yaml` anpassen (z. Bsp. _ens33_)  
