@@ -17,7 +17,7 @@ Release 20190319
 - Root-Passwort: Muster!
 - SSH-Zugriff mit Passwort & Key ist aktiviert
 - Zweite Konsole aktiviert (seriell)
-- Download: [lmn7-opnsense-20190319.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-opnsense-20190319.ova), 385M, SHA: b2e40419adc7490fd6a18ddf4f4b1c79b5b24139
+- Download: [lmn7-opnsense-20190319.ova](https://download.linuxmuster.net/ova/v7/201903/lmn7-opnsense-20190319.ova), 385M, SHA: b2e40419adc7490fd6a18ddf4f4b1c79b5b24139
 
 Nach dem Import muss ggf. die Zuordnung der Netzwerkkarten angepasst werden:
 - Netzwerkkarte 1: Hostonly oder Netzwerkbrücke auf internes Interface
@@ -54,7 +54,7 @@ default-school | /dev/vg_srv/default-school | /srv/samba/schools/default-school 
 - linuxmuster-base7 mit Abhängigkeiten vorinstalliert
 - serielle Schnittstelle auf /dev/ttyS0 aktiviert
 - Netzwerk-Interface-Name auf eth0 gepinnt
-- Download: [lmn7-server-20190320.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-server-20190320.ova), 1.7G, SHA: 43a97aca8e6090a0dd4c84278e2a110919b532a0
+- Download: [lmn7-server-20190320.ova](https://download.linuxmuster.net/ova/v7/201903/lmn7-server-20190320.ova), 1.7G, SHA: 43a97aca8e6090a0dd4c84278e2a110919b532a0
 
 ## Opsi
 Release 20190320
@@ -80,7 +80,7 @@ Release 20190320
 - linuxmuster-opsi mit Abhängigkeiten vorinstalliert
 - serielle Schnittstelle auf /dev/ttyS0 aktiviert
 - Netzwerk-Interface-Name auf eth0 gepinnt
-- Download: [lmn7-opsi-20190320.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-opsi-20190320.ova), 1.7G, SHA: 502986ad41c6569fa5c58b9f8d2ab2e8be40f7ad
+- Download: [lmn7-opsi-20190320.ova](https://download.linuxmuster.net/ova/v7/201903/lmn7-opsi-20190320.ova), 1.7G, SHA: 502986ad41c6569fa5c58b9f8d2ab2e8be40f7ad
 
 ## Dockerhost
 Release 20190320
@@ -104,4 +104,4 @@ Release 20190320
 - nginx-proxy installiert
 - serielle Schnittstelle auf /dev/ttyS0 aktiviert
 - Netzwerk-Interface-Name auf eth0 gepinnt
-- Download: [lmn7-docker-20190320.ova](http://fleischsalat.linuxmuster.org/ova/lmn7-docker-20190320.ova), 1.2G, SHA: f6952034bc4fe5a3809c435ffb1fa3fb44b47abb
+- Download: [lmn7-docker-20190320.ova](https://download.linuxmuster.net/ova/v7/201903/lmn7-docker-20190320.ova), 1.2G, SHA: f6952034bc4fe5a3809c435ffb1fa3fb44b47abb
