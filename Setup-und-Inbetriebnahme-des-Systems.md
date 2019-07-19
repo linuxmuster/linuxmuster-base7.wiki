@@ -106,6 +106,7 @@ OPNsense bietet eine FreeRADIUS-Erweiterung an, die an das AD angebunden werden 
 - Jetzt wird zum Menüpunkt _Dienste: FreeRADIUS: EAP_ gewechselt um das _Extensible Authentication Protocol_ zu konfigurieren. Wie [EAP](https://de.wikipedia.org/wiki/Extensible_Authentication_Protocol) eingestellt werden muss, sieht man auf dem folgenden Screenshot:  
 ![OPNsense FreeRADIUS EAP](./opnsense-dienste-freeradius-eap.png)
 - Im letzten Schritt der Radius-Konfiguration muss die Authentifizierung gegen das AD des linuxmuster.net-Servers eingerichtet werden. Zuständig hierfür ist der Menüpunkt _Dienste: FreeRADIUS: LDAP_. Dazu muss man die _Basis DN (BaseDN)_ wissen, die man auf dem Server in der Datei _/var/lib/linuxmuster/setup.ini_ nachschauen kann. Das Passwort des Bind-Users kann ebenfalls aus dieser Datei geholt werden. Setzt man das System mit der Standarddomäne _linuxmuster.lan_ auf, lauten die entsprechenden Einträge wie folgt:  
+| Name           | Wert                                                                           |  
 | -------------- | ------------------------------------------------------------------------------ |  
 | Protokolltyp   | LDAPS                                                                          |  
 | Server         | server.linuxmuster.lan                                                         |  
