@@ -126,7 +126,7 @@ OPNsense bietet eine FreeRADIUS-Erweiterung an, die an das AD angebunden werden 
   Zielportbereich an   1812
   Beschreibung         Allow FreeRADIUS Authentication
   ```
-  ![OPNsense Firewall Regeln LAN Radiuss](./opnsense-firewall-regeln-lan-radius.png)
+  ![OPNsense Firewall Regeln LAN Radius](./opnsense-firewall-regeln-lan-radius.png)
 
 ## Serverzertifikate
 Das Setup erzeugt eine CA und mit deren Root-Zertifikat selbstsignierte Serverzertifikate für Server und Firewall. Das Root-Zertifikat ist unter _/etc/linuxmuster/ssl/cacert.crt_ abgelegt und kann auf den Clients importiert werden.  
