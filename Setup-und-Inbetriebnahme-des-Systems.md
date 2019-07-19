@@ -101,8 +101,8 @@ OPNsense bietet eine FreeRADIUS-Erweiterung an, die an das AD angebunden werden 
 ![OPNsense FreeRADIUS Clients](./opnsense-dienste-freeradius-clients.png)
 - _Name_ und _Geheimnis_ sind frei wählbar. Der Netzbereich muss in [CIDR](https://de.wikipedia.org/wiki/Classless_Inter-Domain_Routing)-Notation eingetragen werden.  
 ![OPNsense FreeRADIUS Client bearbeiten](./opnsense-dienste-freeradius-client-bearbeiten.png)
-- Hat man mehrere Subnetze, muss für jedes Subnetz ein Client angelegt werden.
-- Sind alle Clients angelegt und aktiviert, schließt das Betätigen der Schaltfläche _Anwenden_ diesen Konfigurationsschritt ab.
+  - Hat man mehrere Subnetze, muss für jedes Subnetz ein Client angelegt werden.
+  - Sind alle Clients angelegt und aktiviert, schließt das Betätigen der Schaltfläche _Anwenden_ diesen Konfigurationsschritt ab.
 - Jetzt wird zum Menüpunkt _Dienste: FreeRADIUS: EAP_ gewechselt um das _Extensible Authentication Protocol_ zu konfigurieren. Wie [EAP](https://de.wikipedia.org/wiki/Extensible_Authentication_Protocol) eingestellt werden muss, sieht man auf dem folgenden Screenshot:  
 ![OPNsense FreeRADIUS EAP](./opnsense-dienste-freeradius-eap.png)
 - Im letzten Schritt der Radius-Konfiguration muss die Authentifizierung gegen das AD des linuxmuster.net-Servers eingerichtet werden. Zuständig hierfür ist der Menüpunkt _Dienste: FreeRADIUS: LDAP_. Dazu muss man die _Basis DN (BaseDN)_ wissen, die man auf dem Server in der Datei _/var/lib/linuxmuster/setup.ini_ nachschauen kann. Das Passwort des Bind-Users kann ebenfalls aus dieser Datei geholt werden. Setzt man das System mit der Standarddomäne _linuxmuster.lan_ auf, lauten die entsprechenden Einträge wie folgt:  
@@ -116,6 +116,17 @@ OPNsense bietet eine FreeRADIUS-Erweiterung an, die an das AD angebunden werden 
   Gruppenfilter   (objectClass=group)
   ```  
   ![OPNsense FreeRADIUS LDAP](./opnsense-dienste-freeradius-ldap.png)
+- Abschließend muss noch eine Firewall-Regel angelegt werden, die Zugriffe auf den Radius-Port 1812 der Firewall aus dem LAN heraus erlaubt. Das erledigt man unter dem Menüpunkt _Firewall: Regeln: LAN_.
+  - Dazu klont man einfach die Regel 2 _Allow Web-Proxy-Access_.  
+  ![OPNsense Firewall Regeln LAN klonen](./opnsense-firewall-regeln-lan-klonen.png)
+  - In der neuen Regel passt man folgende Werte an:
+  ```
+  Protokoll            UDP
+  Zielportbereich von  1812
+  Zielportbereich an   1812
+  Beschreibung         Allow FreeRADIUS Authentication
+  ```
+  ![OPNsense Firewall Regeln LAN Radiuss](./opnsense-firewall-regeln-lan-radius.png)
 
 ## Serverzertifikate
 Das Setup erzeugt eine CA und mit deren Root-Zertifikat selbstsignierte Serverzertifikate für Server und Firewall. Das Root-Zertifikat ist unter _/etc/linuxmuster/ssl/cacert.crt_ abgelegt und kann auf den Clients importiert werden.  
