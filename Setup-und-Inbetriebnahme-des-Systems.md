@@ -92,7 +92,7 @@ Ab OPNsense 18.1 ist Single Sign-On (SSO) in der Firewall-Appliance vorkonfiguri
 
 ### FreeRADIUS einrichten
 OPNsense bietet eine FreeRADIUS-Erweiterung an, die an das AD angebunden werden kann. So richtet man den Radius-Dienst auf der Firewall ein:
-- Zuerst muss die Erweiterung _os-freeradius_ installiert werden, diese findet man im Web-UI unter _System | Firmware | Erweiterungen_.
+- Zuerst muss die Erweiterung _os-freeradius_ installiert werden. Diese findet man im Web-UI unter _System | Firmware | Erweiterungen_.
 ![OPNsense Erweiterung os-freeradius](./opnsense-system-firmware-erweiterungen.png)
 - Danach lädt man die Seite neu und findet unter _Dienste_ einen neuen Menüpunkt _FreeRADIUS_.
 - Unter _Dienste: FreeRADIUS: Allgemein_ ist bei _Aktivieren_ und _Aktiviere LDAP_ ein Haken zu setzen. Anschließend sollte man nicht vergessen die Änderungen zu speichern.  
