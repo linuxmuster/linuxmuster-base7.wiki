@@ -128,7 +128,9 @@ OPNsense bietet eine FreeRADIUS-Erweiterung an, die an das AD angebunden werden 
   ```
   ![OPNsense Firewall Regeln LAN Radius](./opnsense-firewall-regeln-lan-radius.png)
 - Damit ist die Radius-Konfiguration komplett. Zum Testen kann man auf dem Server das Paket _freeradius-utils_ installieren. Ob die Authentifizierung gegen den Radius-Dienst der Firewall funktioniert, testet man mit dem Tool _radclient_ (User-Passwort und Radius-Geheimnis sind anzupassen):  
-`echo "User-Name=zell,User-Password=Muster!" | radclient -x -P udp -s 10.0.0.254:1812 auth "Muster!"`  
+```
+echo "User-Name=zell,User-Password=Muster!" | radclient -x -P udp -s 10.0.0.254:1812 auth "Muster!"`  
+```
 Die erfolgreiche Rückmeldung sieht dann so aus:  
 ```
 Sent Access-Request Id 229 from 0.0.0.0:57233 to 10.0.0.254:1812 length 44
