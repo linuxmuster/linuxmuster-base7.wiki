@@ -14,7 +14,7 @@
   - [Zustand nach dem Setup](Setup-und-Inbetriebnahme-des-Systems#zustand-nach-dem-setup)
   - [Proxy-Authentifizierung](Setup-und-Inbetriebnahme-des-Systems#proxy-authentifizierung)
   - [Single Sign-On aktivieren](Setup-und-Inbetriebnahme-des-Systems#single-sign-on-aktivieren)
-  - [Single Sign-On bei OPNsense 17.x nachrüsten](Setup-und-Inbetriebnahme-des-Systems#single-sign-on-bei-opnsense-17x-nachrüsten)
+  - [FreeRADIUS einrichten](Setup-und-Inbetriebnahme-des-Systems#freeradius-einrichten)
 - [Serverzertifikate](Setup-und-Inbetriebnahme-des-Systems#serverzertifikate)
 - [Testuser anlegen](Setup-und-Inbetriebnahme-des-Systems#testuser-anlegen)
 - [Domänenbeitritt](Setup-und-Inbetriebnahme-des-Systems#domänenbeitritt)

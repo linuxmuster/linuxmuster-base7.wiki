@@ -90,26 +90,20 @@ Ab OPNsense 18.1 ist Single Sign-On (SSO) in der Firewall-Appliance vorkonfiguri
 - Ob SSO funktioniert kann man danach mit gültigen Accountdaten über die Schaltfläche _Test Kerberos login_ prüfen.
 - Nach erfolgreichem Test können die Benutzer nach erfolgter Domänenanmeldung am Client ohne weitere Authentifizierung surfen.
 
-### Single Sign-On bei OPNsense 17.x nachrüsten (obsolet)
-- Zunächst ist die Firewall auf den aktuellen Versionsstand 18.1.x zu bringen:
-  - im Web-UI unter _System | Firmware | Aktualisierungen_, oder
-  - auf der Konsole im Menü Option 12 _Upgrade from console_ wählen.
-- Nach dem fälligen Reboot muss der Server ins Firewall-DNS eingetragen werden, damit Servername- und IP vom Squid-SSO-Dienst aufgelöst werden können.
-  - Unter _Dienste | Unbound DNS | Überbrückung_ müssen eine _Host-_ und eine _Domänenüberschreibung_ eingerichtet werden.
-    - Host-Überschreibung für den Server (Beispiel, Typ muss immer _A_ sein, Beschreibungen wahlfrei):
-      - Host: _server_
-      - Domain: _linuxmuster.lan_
-      - Typ: _A_
-      - Wert: _10.0.0.1_
-      - Beschreibung: Server
-    - Domänenüberschreibung für das Lan:
-      - Domain: _linuxmuster.lan_
-      - IP: _10.0.0.1_
-      - Beschreibung: linuxmuster.lan
-    - Damit ist die Firewall in der Lage Hostnamen im Lan aufzulösen, was eine Voraussetzung für SSO ist.
-- Im nächsten Schritt muss das SSO-Plugin installiert werden:
-  - Unter _System | Firmware | Plugins_ den Eintrag **os-web-proxy-sso** suchen und durch Betätigen des _+_-Symbols installieren.
-- Danach wie im Abschnitt [Single Sign-On aktivieren](#single-sign-on-aktivieren) beschrieben vorgehen.
+### FreeRADIUS einrichten
+OPNsense bietet eine FreeRADIUS-Erweiterung an, die an das AD angebunden werden kann. So richtet man den Radius-Dienst auf der Firewall ein:
+- Zuerst muss die Erweiterung installiert werden, diese findet man im Web-UI unter _System | Firmware | Erweiterungen_.
+![OPNsense Erweiterung os-freeradius](./opnsense-system-firmware-erweiterungen.png)
+- Danach lädt man die Seite neu und findet unter _Dienste_ einen neuen Menüpunkt _FreeRADIUS_.
+- Unter _Dienste: FreeRADIUS: Allgemein_ ist bei _Aktivieren_ und _Aktiviere LDAP_ ein Haken zu setzen. Anschließend sollte man nicht vergessen die Änderungen zu speichern.
+![OPNsense FreeRADIUS Allgemein](./opnsense-dienste-freeradius-allgemein.png)
+- Weiter geht es auf der Seite _Dienste: FreeRADIUS: Clients_. Hier wird definiert, welche Netzbereiche mit welchem Passwort auf den Dienst zugreifen dürfen. Über die _+_-Schaltfläche legt man einen neuen Eintrag an.
+![OPNsense FreeRADIUS Clients](./opnsense-dienste-freeradius-clients.png)
+- _Name_ und _Geheimnis_ sind frei wählbar. Der Netzbereich muss in [CIDR](https://de.wikipedia.org/wiki/Classless_Inter-Domain_Routing)-Notation eingetragen werden.
+![OPNsense FreeRADIUS Client bearbeiten](./opnsense-dienste-freeradius-client-bearbeiten.png)
+- Hat man mehrere Subnetze, muss für jedes Subnetz ein Client angelegt werden.
+- Sind alle Clients angelegt und aktiviert, schließt das Betätigen der Schaltfläche _Anwenden_ diesen Konfigurationsschritt ab.
+
 
 ## Serverzertifikate
 Das Setup erzeugt eine CA und mit deren Root-Zertifikat selbstsignierte Serverzertifikate für Server und Firewall. Das Root-Zertifikat ist unter _/etc/linuxmuster/ssl/cacert.crt_ abgelegt und kann auf den Clients importiert werden.  
