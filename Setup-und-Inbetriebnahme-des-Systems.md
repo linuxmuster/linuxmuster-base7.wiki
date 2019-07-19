@@ -127,6 +127,22 @@ OPNsense bietet eine FreeRADIUS-Erweiterung an, die an das AD angebunden werden 
   Beschreibung         Allow FreeRADIUS Authentication
   ```
   ![OPNsense Firewall Regeln LAN Radius](./opnsense-firewall-regeln-lan-radius.png)
+- Damit ist die Radius-Konfiguration komplett. Zum Testen kann man auf dem Server das Paket _freeradius-utils_ installieren. Ob die Authentifizierung gegen den Radius-Dienst der Firewall funktioniert, testet man mit dem Tool _radclient_ (User-Passwort und Radius-Geheimnis sind anzupassen):  
+`echo "User-Name=zell,User-Password=Muster!" | radclient -x -P udp -s 10.0.0.254:1812 auth "Muster!"`  
+Die erfolgreiche Rückmeldung sieht dann so aus:  
+```
+Sent Access-Request Id 229 from 0.0.0.0:57233 to 10.0.0.254:1812 length 44
+	User-Name = "zell"
+	User-Password = "Muster!"
+	Cleartext-Password = "Muster!"
+Received Access-Accept Id 229 from 10.0.0.254:1812 to 0.0.0.0:0 length 20
+Packet summary:
+	Accepted      : 1
+	Rejected      : 0
+	Lost          : 0
+	Passed filter : 1
+	Failed filter : 0
+```
 
 ## Serverzertifikate
 Das Setup erzeugt eine CA und mit deren Root-Zertifikat selbstsignierte Serverzertifikate für Server und Firewall. Das Root-Zertifikat ist unter _/etc/linuxmuster/ssl/cacert.crt_ abgelegt und kann auf den Clients importiert werden.  
