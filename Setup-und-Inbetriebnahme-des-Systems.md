@@ -92,7 +92,7 @@ Ab OPNsense 18.1 ist Single Sign-On (SSO) in der Firewall-Appliance vorkonfiguri
 
 ### FreeRADIUS einrichten
 OPNsense bietet eine FreeRADIUS-Erweiterung an, die an das AD angebunden werden kann. So richtet man den Radius-Dienst auf der Firewall ein:
-- Zuerst muss die Erweiterung installiert werden, diese findet man im Web-UI unter _System | Firmware | Erweiterungen_.
+- Zuerst muss die Erweiterung _os-freeradius_ installiert werden, diese findet man im Web-UI unter _System | Firmware | Erweiterungen_.
 ![OPNsense Erweiterung os-freeradius](./opnsense-system-firmware-erweiterungen.png)
 - Danach lädt man die Seite neu und findet unter _Dienste_ einen neuen Menüpunkt _FreeRADIUS_.
 - Unter _Dienste: FreeRADIUS: Allgemein_ ist bei _Aktivieren_ und _Aktiviere LDAP_ ein Haken zu setzen. Anschließend sollte man nicht vergessen die Änderungen zu speichern.  
@@ -103,7 +103,16 @@ OPNsense bietet eine FreeRADIUS-Erweiterung an, die an das AD angebunden werden 
 ![OPNsense FreeRADIUS Client bearbeiten](./opnsense-dienste-freeradius-client-bearbeiten.png)
 - Hat man mehrere Subnetze, muss für jedes Subnetz ein Client angelegt werden.
 - Sind alle Clients angelegt und aktiviert, schließt das Betätigen der Schaltfläche _Anwenden_ diesen Konfigurationsschritt ab.
-
+- Jetzt wird zum Menüpunkt _Dienste: FreeRADIUS: EAP_ gewechselt um das _Extensible Authentication Protocol_ zu konfigurieren. Wie [EAP](https://de.wikipedia.org/wiki/Extensible_Authentication_Protocol) eingestellt werden muss, sieht man auf dem folgenden Screenshot:  
+![OPNsense FreeRADIUS EAP](./opnsense-dienste-freeradius-eap.png)
+- Im letzten Schritt der Radius-Konfiguration muss die Authentifizierung gegen das AD des linuxmuster.net-Servers eingerichtet werden. Zuständig hierfür ist der Menüpunkt _Dienste: FreeRADIUS: LDAP_. Dazu muss man die _Basis DN (BaseDN)_ wissen, die man auf dem Server in der Datei _/var/lib/linuxmuster/setup.ini_ nachschauen kann. Das Passwort des Bind-Users kann ebenfalls aus dieser Datei geholt werden. Setzt man das System mit der Standarddomäne _linuxmuster.lan_ auf, lauten die entsprechenden Einträge wie folgt:
+|Protokolltyp|LDAPS|
+|Server|server.linuxmuster.lan|
+|Bindungsnutzer|CN=global-binduser,OU=Management,OU=GLOBAL,DC=linuxmuster,DC=lan|
+|Bind Passwort|BNy2DLapWTG8vjPM|
+|Basis DN|OU=SCHOOLS,DC=linuxmuster,DC=lan|
+|Benutzerfilter|(&(objectClass=person)(sAMAccountName=%{%{Stripped-User-Name}:-%{User-Name}}))|
+|Gruppenfilter|(objectClass=group)|
 
 ## Serverzertifikate
 Das Setup erzeugt eine CA und mit deren Root-Zertifikat selbstsignierte Serverzertifikate für Server und Firewall. Das Root-Zertifikat ist unter _/etc/linuxmuster/ssl/cacert.crt_ abgelegt und kann auf den Clients importiert werden.  
