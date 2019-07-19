@@ -95,11 +95,11 @@ OPNsense bietet eine FreeRADIUS-Erweiterung an, die an das AD angebunden werden 
 - Zuerst muss die Erweiterung installiert werden, diese findet man im Web-UI unter _System | Firmware | Erweiterungen_.
 ![OPNsense Erweiterung os-freeradius](./opnsense-system-firmware-erweiterungen.png)
 - Danach lädt man die Seite neu und findet unter _Dienste_ einen neuen Menüpunkt _FreeRADIUS_.
-- Unter _Dienste: FreeRADIUS: Allgemein_ ist bei _Aktivieren_ und _Aktiviere LDAP_ ein Haken zu setzen. Anschließend sollte man nicht vergessen die Änderungen zu speichern.
+- Unter _Dienste: FreeRADIUS: Allgemein_ ist bei _Aktivieren_ und _Aktiviere LDAP_ ein Haken zu setzen. Anschließend sollte man nicht vergessen die Änderungen zu speichern.  
 ![OPNsense FreeRADIUS Allgemein](./opnsense-dienste-freeradius-allgemein.png)
-- Weiter geht es auf der Seite _Dienste: FreeRADIUS: Clients_. Hier wird definiert, welche Netzbereiche mit welchem Passwort auf den Dienst zugreifen dürfen. Über die _+_-Schaltfläche legt man einen neuen Eintrag an.
+- Weiter geht es auf der Seite _Dienste: FreeRADIUS: Clients_. Hier wird definiert, welche Netzbereiche mit welchem Passwort auf den Dienst zugreifen dürfen. Über die _+_-Schaltfläche legt man einen neuen Eintrag an.  
 ![OPNsense FreeRADIUS Clients](./opnsense-dienste-freeradius-clients.png)
-- _Name_ und _Geheimnis_ sind frei wählbar. Der Netzbereich muss in [CIDR](https://de.wikipedia.org/wiki/Classless_Inter-Domain_Routing)-Notation eingetragen werden.
+- _Name_ und _Geheimnis_ sind frei wählbar. Der Netzbereich muss in [CIDR](https://de.wikipedia.org/wiki/Classless_Inter-Domain_Routing)-Notation eingetragen werden.  
 ![OPNsense FreeRADIUS Client bearbeiten](./opnsense-dienste-freeradius-client-bearbeiten.png)
 - Hat man mehrere Subnetze, muss für jedes Subnetz ein Client angelegt werden.
 - Sind alle Clients angelegt und aktiviert, schließt das Betätigen der Schaltfläche _Anwenden_ diesen Konfigurationsschritt ab.
