@@ -112,9 +112,10 @@ OPNsense bietet eine FreeRADIUS-Erweiterung an, die an das AD angebunden werden 
   Bindungsnutzer  CN=global-binduser,OU=Management,OU=GLOBAL,DC=linuxmuster,DC=lan
   Bind Passwort   ****************
   Basis DN        OU=SCHOOLS,DC=linuxmuster,DC=lan
-  Benutzerfilter  (&(objectClass=person)(sAMAccountName=%{%{Stripped-User-Name}:-%{User-Name}}))
+  Benutzerfilter  (&(objectClass=person)(sAMAccountName=%{%{Stripped-User-Name}:-%{User-Name}})(memberOf=CN=wifi*))
   Gruppenfilter   (objectClass=group)
   ```  
+  Im _Benutzerfilter_ wird sichergestellt, dass der Benutzer Mitglied der Gruppe _wifi_ ist.  
   ![OPNsense FreeRADIUS LDAP](./opnsense-dienste-freeradius-ldap.png)
 - Abschließend muss noch eine Firewall-Regel angelegt werden, die Zugriffe auf den Radius-Port 1812 der Firewall aus dem LAN heraus erlaubt. Das erledigt man unter dem Menüpunkt _Firewall: Regeln: LAN_.
   - Dazu klont man einfach die Regel 2 _Allow Web-Proxy-Access_.  
@@ -144,6 +145,26 @@ OPNsense bietet eine FreeRADIUS-Erweiterung an, die an das AD angebunden werden 
 	  Lost          : 0
 	  Passed filter : 1
 	  Failed filter : 0
+  ```  
+  Nimmt man jetzt den Benutzer aus der Gruppe _wifi_ raus  
+  ```
+  sophomorix-managementgroup --nowifi zell
+  ```
+  und testet dann die Radius-Authentifizierung, sieht man, dass sie fehlschlägt:    
+  ```
+  echo "User-Name=zell,User-Password=Muster!" | radclient -x -P udp -s 10.0.0.254:1812 auth "Muster!"
+  Sent Access-Request Id 10 from 0.0.0.0:34707 to 10.0.0.254:1812 length 44
+	  User-Name = "zell"
+	  User-Password = "Muster!"
+	  Cleartext-Password = "Muster!"
+  Received Access-Reject Id 10 from 10.0.0.254:1812 to 0.0.0.0:0 length 20
+  (0) -: Expected Access-Accept got Access-Reject
+  Packet summary:
+	  Accepted      : 0
+	  Rejected      : 1
+	  Lost          : 0
+	  Passed filter : 0
+	  Failed filter : 1
   ```
 
 ## Serverzertifikate
