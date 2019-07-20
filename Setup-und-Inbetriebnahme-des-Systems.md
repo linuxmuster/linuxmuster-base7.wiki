@@ -105,7 +105,7 @@ OPNsense bietet eine FreeRADIUS-Erweiterung an, die an das AD angebunden werden 
   - Sind alle Clients angelegt und aktiviert, schließt das Betätigen der Schaltfläche _Anwenden_ diesen Konfigurationsschritt ab.
 - Jetzt wird zum Menüpunkt _Dienste: FreeRADIUS: EAP_ gewechselt um das _Extensible Authentication Protocol_ zu konfigurieren. Wie [EAP](https://de.wikipedia.org/wiki/Extensible_Authentication_Protocol) eingestellt werden muss, sieht man auf dem folgenden Screenshot:  
 ![OPNsense FreeRADIUS EAP](./opnsense-dienste-freeradius-eap.png)
-- Im letzten Schritt der Radius-Konfiguration muss die Authentifizierung gegen das AD des linuxmuster.net-Servers eingerichtet werden. Zuständig hierfür ist der Menüpunkt _Dienste: FreeRADIUS: LDAP_. Dazu muss man die _Basis DN (BaseDN)_ wissen, die man auf dem Server in der Datei _/var/lib/linuxmuster/setup.ini_ nachschauen kann. Das Passwort des Bind-Users kann ebenfalls aus dieser Datei geholt werden. Setzt man das System mit der Standarddomäne _linuxmuster.lan_ auf, lauten die entsprechenden Einträge wie folgt:  
+- Im letzten Schritt der Radius-Konfiguration muss die Authentifizierung gegen das AD des linuxmuster.net-Servers eingerichtet werden. Zuständig hierfür ist der Menüpunkt _Dienste: FreeRADIUS: LDAP_. Dazu muss man die _Basis DN (BaseDN)_ wissen, die man auf dem Server in der Datei _/var/lib/linuxmuster/setup.ini_ nachschauen kann. Das Passwort des Bind-Users holt man aus _/etc/linuxmuster/.secret/global-binduser_. Ist das System mit der Standarddomäne _linuxmuster.lan_ aufgesetzt, lauten die entsprechenden Einträge wie folgt:  
   ```
   Protokolltyp    LDAPS
   Server          server.linuxmuster.lan
@@ -128,9 +128,10 @@ OPNsense bietet eine FreeRADIUS-Erweiterung an, die an das AD angebunden werden 
   Beschreibung         Allow FreeRADIUS Authentication
   ```
   ![OPNsense Firewall Regeln LAN Radius](./opnsense-firewall-regeln-lan-radius.png)
-- Damit ist die Radius-Konfiguration komplett. Zum Testen kann man auf dem Server das Paket _freeradius-utils_ installieren. Ob die Authentifizierung gegen den Radius-Dienst der Firewall funktioniert, testet man mit dem Tool _radclient_ (User-Passwort und Radius-Geheimnis sind anzupassen):  
+- Damit ist die Radius-Konfiguration komplett.
+- Zum Testen kann man auf dem Server das Paket _freeradius-utils_ installieren. Ob die Authentifizierung gegen den Radius-Dienst der Firewall funktioniert, testet man mit dem Tool _radclient_ (User-Passwort und Radius-Geheimnis sind anzupassen):  
   ```
-  echo "User-Name=zell,User-Password=Muster!" | radclient -x -P udp -s 10.0.0.254:1812 auth "Muster!"`  
+  echo "User-Name=zell,User-Password=Muster!" | radclient -x -P udp -s 10.0.0.254:1812 auth "Muster!"  
   ```
   Die erfolgreiche Rückmeldung sieht dann so aus:  
   ```
