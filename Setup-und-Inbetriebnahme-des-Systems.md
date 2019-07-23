@@ -61,7 +61,7 @@ Es ist also auch möglich den Mailserver auf der Server-Appliance einzurichten.
 ![OPNsense NAT](./firewall-nat.png)
 - Ebenso eine nicht aktive Regel _Allow entire LAN_ unter _Firewall | Regeln | LAN_, die aus dem _LAN_ uneingeschränkten Internetzugriff erlaubt.
 ![OPNsense Regeln LAN](./firewall-regeln-lan.png)
-- Darüberhinaus ist eine _NoProxy_-Gruppe angelegt, die die ersten zehn IP-Adressen des LAN-Netzwerks und diejenigen der Server enthält. Für diese Gruppe ist eine aktive Regel vorhanden, die unbeschränkten Zugriff auf das Internet erlaubt. Eine IP-Adresse aus diesem Pool kann z.B. für einen Admin-PC verwendet werden, um die erste Einrichtung nach dem Setup durchführen zu können.
+- Darüberhinaus ist unter _Firewall | Aliase_ ein _NoProxy_-Alias angelegt, die die ersten zehn IP-Adressen des LAN-Netzwerks und diejenigen der Server enthält. Für die Adressen dieses Aliases ist eine aktive Regel angelegt, die unbeschränkten Zugriff auf das Internet erlaubt. Eine IP-Adresse aus diesem Pool kann z.B. für einen Admin-PC verwendet werden, um die erste Einrichtung nach dem Setup durchführen zu können.
 ![OPNsense Edit Alias](./firewall-edit-alias.png)
 
 ### Proxy-Authentifizierung
@@ -72,6 +72,7 @@ Es ist also auch möglich den Mailserver auf der Server-Appliance einzurichten.
 - Die Client-Browser müssen so konfiguriert sein, dass sie die Firewalleinstellungen des Systems verwenden.
 - Danach müssen sich die Nutzer für den Internetzugriff authentifizieren, falls man nicht wie unten beschrieben SSO aktiviert.
 - Zusätzliche AD-Gruppen zur Beschränkung des Internet-Zugangs können im Webgui unter _System | Zugang | Server | linuxmuster | Erweiterte Abfrage_ eingetragen werden. Per Default sind alle User in der Gruppe _internet_, die zum Surfen berechtigt.
+- Clients, die ohne Proxy-Authentifizierung Internetzugriff haben sollen, trägt man einfach mit ihrer IP-Adresse zusätzlich in das _NoProxy_-Alias ein (s.o.).
 
 ### Single Sign-On aktivieren
 Ab OPNsense 18.1 ist Single Sign-On (SSO) in der Firewall-Appliance vorkonfiguriert. Um es zu aktivieren so vorgehen:
@@ -91,21 +92,37 @@ Ab OPNsense 18.1 ist Single Sign-On (SSO) in der Firewall-Appliance vorkonfiguri
 - Nach erfolgreichem Test können die Benutzer nach erfolgter Domänenanmeldung am Client ohne weitere Authentifizierung surfen.
 
 ### FreeRADIUS einrichten
-OPNsense bietet eine FreeRADIUS-Erweiterung an, die an das AD angebunden werden kann. So richtet man den Radius-Dienst auf der Firewall ein:
-- Zuerst muss die Erweiterung _os-freeradius_ installiert werden. Diese findet man im Web-UI unter _System | Firmware | Erweiterungen_.
+
+Auf Systemen, die mit _linuxmuster-base7_  >= 7.0.41 aufgesetzt wurden, ist der Radius-Dienst für das Standardnetz bereits automatisch eingerichtet. In dem Fall ist nur zu berücksichtigen, dass für weitere Subnetze gegebenenfalls entsprechende Clients definiert werden müssen (s.u. _Clients definieren_).  
+
+Auf vor diesem Datum aufgesetzten Systemen muss der Radius-Dienst von Hand eingerichtet werden. Wie das geht, ist im Folgenden dokumentiert.
+
+#### Erweiterung installieren
+
+- Die Erweiterung _os-freeradius_ findet man im Web-UI unter _System | Firmware | Erweiterungen_. Die Installation startet man über die _+_-Schaltfläche rechts in der entsprechenden Zeile.  
 ![OPNsense Erweiterung os-freeradius](./opnsense-system-firmware-erweiterungen.png)
 - Danach lädt man die Seite neu und findet unter _Dienste_ einen neuen Menüpunkt _FreeRADIUS_.
 - Unter _Dienste: FreeRADIUS: Allgemein_ ist bei _Aktivieren_ und _Aktiviere LDAP_ ein Haken zu setzen. Anschließend sollte man nicht vergessen die Änderungen zu speichern.  
 ![OPNsense FreeRADIUS Allgemein](./opnsense-dienste-freeradius-allgemein.png)
-- Weiter geht es auf der Seite _Dienste: FreeRADIUS: Clients_. Hier wird definiert, welche Netzbereiche mit welchem Passwort auf den Dienst zugreifen dürfen. Über die _+_-Schaltfläche legt man einen neuen Eintrag an.  
+
+#### Clients definieren
+
+- Für jeden Netzbereich, aus dem auf den Dienst zugegriffen werden soll, muss ein sogenannter Client angelegt werden.
+- Die zuständige Konfigurationsseite findet man unter _Dienste: FreeRADIUS: Clients_. Über die _+_-Schaltfläche legt man einen neuen Eintrag an.  
 ![OPNsense FreeRADIUS Clients](./opnsense-dienste-freeradius-clients.png)
 - _Name_ und _Geheimnis_ sind frei wählbar. Der Netzbereich muss in [CIDR](https://de.wikipedia.org/wiki/Classless_Inter-Domain_Routing)-Notation eingetragen werden.  
 ![OPNsense FreeRADIUS Client bearbeiten](./opnsense-dienste-freeradius-client-bearbeiten.png)
-  - Hat man mehrere Subnetze, muss für jedes Subnetz ein Client angelegt werden.
-  - Sind alle Clients angelegt und aktiviert, schließt das Betätigen der Schaltfläche _Anwenden_ diesen Konfigurationsschritt ab.
-- Jetzt wird zum Menüpunkt _Dienste: FreeRADIUS: EAP_ gewechselt um das _Extensible Authentication Protocol_ zu konfigurieren. Wie [EAP](https://de.wikipedia.org/wiki/Extensible_Authentication_Protocol) eingestellt werden muss, sieht man auf dem folgenden Screenshot:  
+- Hier legt man für jedes zu nutzende Subnetz einen Client-Eintrag an.
+- Das Betätigen der Schaltfläche _Anwenden_ schließt diesen Konfigurationsschritt ab.
+
+#### EAP konfigurieren
+
+Unter dem Menüpunkt _Dienste: FreeRADIUS: EAP_ wird das [_Extensible Authentication Protocol_](https://de.wikipedia.org/wiki/Extensible_Authentication_Protocol) konfiguriert. Wie sieht man auf dem folgenden Screenshot:  
 ![OPNsense FreeRADIUS EAP](./opnsense-dienste-freeradius-eap.png)
-- Im letzten Schritt der Radius-Konfiguration muss die Authentifizierung gegen das AD des linuxmuster.net-Servers eingerichtet werden. Zuständig hierfür ist der Menüpunkt _Dienste: FreeRADIUS: LDAP_. Dazu muss man die _Basis DN (BaseDN)_ wissen, die man auf dem Server in der Datei _/var/lib/linuxmuster/setup.ini_ nachschauen kann. Das Passwort des Bind-Users holt man aus _/etc/linuxmuster/.secret/global-binduser_. Ist das System mit der Standarddomäne _linuxmuster.lan_ aufgesetzt, lauten die entsprechenden Einträge wie folgt:  
+
+#### LDAP einrichten
+
+Im letzten Schritt der Radius-Konfiguration muss die Authentifizierung gegen das AD des linuxmuster.net-Servers eingerichtet werden. Zuständig hierfür ist der Menüpunkt _Dienste: FreeRADIUS: LDAP_. Dazu muss man die _Basis DN (BaseDN)_ wissen, die man auf dem Server in der Datei _/var/lib/linuxmuster/setup.ini_ nachschauen kann. Das Passwort des Bind-Users holt man aus _/etc/linuxmuster/.secret/global-binduser_. Ist das System mit der Standarddomäne _linuxmuster.lan_ aufgesetzt, lauten die entsprechenden Einträge wie folgt:  
   ```
   Protokolltyp    LDAPS
   Server          server.linuxmuster.lan
@@ -117,7 +134,10 @@ OPNsense bietet eine FreeRADIUS-Erweiterung an, die an das AD angebunden werden 
   ```  
   Im _Benutzerfilter_ wird sichergestellt, dass der Benutzer Mitglied der Gruppe _wifi_ ist.  
   ![OPNsense FreeRADIUS LDAP](./opnsense-dienste-freeradius-ldap.png)
-- Abschließend muss noch eine Firewall-Regel angelegt werden, die Zugriffe auf den Radius-Port 1812 der Firewall aus dem LAN heraus erlaubt. Das erledigt man unter dem Menüpunkt _Firewall: Regeln: LAN_.
+
+#### Firewallregel anlegen
+
+Abschließend muss noch eine Firewall-Regel angelegt werden, die Zugriffe auf den Radius-Port 1812 der Firewall aus dem LAN heraus erlaubt. Das erledigt man unter dem Menüpunkt _Firewall: Regeln: LAN_.
   - Dazu klont man einfach die Regel 2 _Allow Web-Proxy-Access_.  
   ![OPNsense Firewall Regeln LAN klonen](./opnsense-firewall-regeln-lan-klonen.png)
   - In der neuen Regel passt man folgende Werte an:
@@ -127,11 +147,15 @@ OPNsense bietet eine FreeRADIUS-Erweiterung an, die an das AD angebunden werden 
   Zielportbereich an   1812
   Beschreibung         Allow FreeRADIUS Authentication
   ```
-  ![OPNsense Firewall Regeln LAN Radius](./opnsense-firewall-regeln-lan-radius.png)
-- Damit ist die Radius-Konfiguration komplett.
-- Zum Testen kann man auf dem Server das Paket _freeradius-utils_ installieren. Ob die Authentifizierung gegen den Radius-Dienst der Firewall funktioniert, testet man mit dem Tool _radclient_ (User-Passwort und Radius-Geheimnis sind anzupassen):  
+  ![OPNsense Firewall Regeln LAN Radius](./opnsense-firewall-regeln-lan-radius.png)  
+
+Damit ist die Radius-Konfiguration komplett.
+
+#### Testen der Konfiguration
+
+Zum Testen kann man auf dem Server das Paket _freeradius-utils_ installieren. Ob die Authentifizierung gegen den Radius-Dienst der Firewall funktioniert, testet man mit dem Tool _radclient_ (User-Passwort und Radius-Geheimnis sind anzupassen):  
   ```
-  echo "User-Name=zell,User-Password=Muster!" | radclient -x -P udp -s 10.0.0.254:1812 auth "Muster!"  
+  echo "User-Name=zell,User-Password=Muster!" | radclient -x -P udp -s 10.0.0.254:1812 auth "$(cat /etc/linuxmuster/.secret/radiussecret)"  
   ```
   Die erfolgreiche Rückmeldung sieht dann so aus:  
   ```
