@@ -14,7 +14,7 @@ Release 20190724
 - Netzwerkkarte 2: WAN, DHCP, NAT
 - Netzwerkkarte 3: OPT1, unkonfiguriert
 - Root-Passwort: Muster!
-- SSH-Zugriff mit Passwort & Key ist aktiviert
+- SSH-Zugriff auf Standardport 22 mit Passwort & Key ist aktiviert
 - Zweite Konsole aktiviert (seriell)
 - Download: [lmn7-opnsense-20190724.ova](https://download.linuxmuster.net/ova/v7/201907/lmn7-opnsense-20190724.ova), 499M, SHA: 789ac98eed749360a6e60a85aac2872b93b6056d
 
