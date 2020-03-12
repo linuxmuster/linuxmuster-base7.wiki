@@ -75,7 +75,7 @@ Es ist also auch möglich den Mailserver auf der Server-Appliance einzurichten.
 - Clients, die ohne Proxy-Authentifizierung Internetzugriff haben sollen, trägt man einfach mit ihrer IP-Adresse zusätzlich in das _NoProxy_-Alias ein (s.o.).
 
 ### Single Sign-On aktivieren
-_Bemerkung: Dieser Schritt entfällt bei Installationen, die ab linuxmuster-base7 Version 7.0.54 (Update-Stand 12.03.2020) gemacht wurden. Der beschriebene Logintest kann selbstverständlich zur Überprüfung der Funktion weiter durchgeführt werden._
+_Bemerkung: Dieser Schritt entfällt bei Installationen, die ab linuxmuster-base7 Version 7.0.54 (Update-Stand 12.03.2020) gemacht wurden. Der beschriebene Logintest kann selbstverständlich zur Überprüfung der Funktion weiter durchgeführt werden._  
 Ab OPNsense 18.1 ist Single Sign-On (SSO) in der Firewall-Appliance vorkonfiguriert. Um es zu aktivieren so vorgehen:
 - Im ersten Schritt muss im OPNsense-Webinterface unter _Dienste | Unbound DNS | Überbrückung_ der DNS-Dienst aktualisiert werden. Dazu einfach rechts oben die Aktualisierungsschaltfläche betätigen.
 ![OPNsense Proxy Reload DNS](./web-proxy-reload-dns.png)
